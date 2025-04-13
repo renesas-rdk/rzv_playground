@@ -3,6 +3,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch.actions import IncludeLaunchDescription
+from launch.actions import SetEnvironmentVariable
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
 
 def generate_launch_description():
@@ -24,6 +25,9 @@ def generate_launch_description():
     arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
     inspire_pkg_dir = get_package_share_directory('inspire_rh56_urdf')
     foxglove_keypoint_pkg_dir = get_package_share_directory('foxglove_keypoint_publisher')
+
+    # Set TVM_NUM_THREADS environment variable for hand landmark estimation
+    set_tvm_threads = SetEnvironmentVariable('TVM_NUM_THREADS', '2')
 
     # 1. Camera node
     # PUBLISHES: /image_raw
@@ -178,6 +182,7 @@ def generate_launch_description():
 
     # Return all nodes in execution order
     return LaunchDescription([
+        set_tvm_threads,                      # Set TVM_NUM_THREADS environment variable
         camera_node,                          # Image source
         hand_landmark_estimation_node,        # Hand detection and landmark
         foxglove_hand_bbox_publisher_node,    # Visualizations
