@@ -106,7 +106,7 @@ def generate_launch_description():
         parameters=[
             {'config_file': default_config_file,
              'serial_port': '/dev/ttyUSB0',
-             'command_threshold': 25}
+             'command_threshold': 0}
         ],
         output='screen'
     )
