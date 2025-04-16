@@ -107,7 +107,10 @@ def generate_launch_description():
         executable='hand_landmark_interpreter',
         name='hand_landmark_interpreter',
         output='screen',
-        parameters=[{'config_file': hand_config_path}],
+        parameters=[
+            {'config_file': hand_config_path},
+            {'curl_smooth_factor': 0.6}
+        ],
         remappings=[
             ('/hand_landmarks', '/hand_landmark_estimation/hand_landmarks')
         ]
@@ -167,7 +170,7 @@ def generate_launch_description():
         parameters=[
             {'config_file': default_config_file,
              'serial_port': '/dev/ttyUSB0',
-             'command_threshold': 25}
+             'command_threshold': 5}
         ],
         output='screen'
     )
