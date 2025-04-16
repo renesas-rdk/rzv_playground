@@ -77,7 +77,7 @@ def generate_launch_description():
         parameters=[{'config_file': bbox_config_path}],
         remappings=[
             ('/keypoint_poses', '/hand_landmark_estimation/bounding_box'),
-            ('/keypoint_visualization', '/hand_landmark_estimation/bbox_visualization')
+            ('/keypoint_visualization', '/bbox_visualization')
         ],
         output='screen'
     )
@@ -93,7 +93,7 @@ def generate_launch_description():
         parameters=[{'config_file': landmark_config_path}],
         remappings=[
             ('/keypoint_poses', '/hand_landmark_estimation/hand_landmarks'),
-            ('/keypoint_visualization', '/hand_landmark_estimation/landmarks_visualization')
+            ('/keypoint_visualization', '/landmarks_visualization')
         ],
         output='screen'
     )
