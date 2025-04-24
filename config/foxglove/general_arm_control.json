@@ -1,0 +1,293 @@
+{
+  "configById": {
+    "Teleop!3wmdkht": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-z",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-z",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-z",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-z",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J1 & J2"
+    },
+    "Teleop!42ojkla": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-y",
+        "value": -1
+      },
+      "downButton": {
+        "field": "linear-y",
+        "value": 1
+      },
+      "leftButton": {
+        "field": "linear-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "linear-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J3 & J4"
+    },
+    "Teleop!3hjnu5m": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "angular-y",
+        "value": -1
+      },
+      "downButton": {
+        "field": "angular-y",
+        "value": 1
+      },
+      "leftButton": {
+        "field": "angular-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J5 & J6"
+    },
+    "Teleop!332xg7j": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-x",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-x",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "X & RX"
+    },
+    "Teleop!6zmujw": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-x",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-x",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "Y & RY"
+    },
+    "Teleop!1ftq56i": {
+      "topic": "/arm/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-z",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-z",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-z",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-z",
+        "value": -1
+      },
+      "foxglovePanelTitle": "Z & RZ"
+    },
+    "Publish!3rmz40": {
+      "buttonText": "Publish",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"data\": \"\"\n}",
+      "topicName": "/arm/control_mode",
+      "datatype": "std_msgs/msg/String"
+    },
+    "Parameters!1ijnmpc": {
+      "title": "Parameters"
+    },
+    "Plot!8g0apu": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[0:0]",
+          "enabled": true,
+          "color": "#4e98e2",
+          "label": "J1"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[1:1]",
+          "enabled": true,
+          "color": "#f5774d",
+          "label": "J2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[2:2]",
+          "enabled": true,
+          "color": "#f7df71",
+          "label": "J3"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[3:3]",
+          "enabled": true,
+          "color": "#5cd6a9",
+          "label": "J4"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[4:4]",
+          "enabled": true,
+          "color": "#61cbff",
+          "label": "J5"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[5:5]",
+          "enabled": true,
+          "color": "#a395e2",
+          "label": "J6"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "RawMessages!wwdvfe": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/arm/status",
+      "fontSize": 12
+    },
+    "RawMessages!1ub3kcn": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/joint_states",
+      "fontSize": 12
+    },
+    "RawMessages!4a4oojf": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/arm/end_pose",
+      "fontSize": 12
+    },
+    "Tab!6iymxh": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "TeleOp Joint",
+          "layout": {
+            "first": "Teleop!3wmdkht",
+            "second": {
+              "first": "Teleop!42ojkla",
+              "second": "Teleop!3hjnu5m",
+              "direction": "column"
+            },
+            "direction": "column",
+            "splitPercentage": 29.189789123196448
+          }
+        },
+        {
+          "title": "TeleOp End",
+          "layout": {
+            "first": {
+              "first": "Teleop!332xg7j",
+              "second": "Teleop!6zmujw",
+              "direction": "column"
+            },
+            "second": "Teleop!1ftq56i",
+            "direction": "column",
+            "splitPercentage": 64.26193118756936
+          }
+        },
+        {
+          "title": "Config",
+          "layout": {
+            "first": "Publish!3rmz40",
+            "second": "Parameters!1ijnmpc",
+            "direction": "column"
+          }
+        }
+      ]
+    },
+    "Tab!rigo45": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Graph",
+          "layout": "Plot!8g0apu"
+        },
+        {
+          "title": "Raw",
+          "layout": {
+            "first": "RawMessages!wwdvfe",
+            "second": {
+              "first": "RawMessages!1ub3kcn",
+              "second": "RawMessages!4a4oojf",
+              "direction": "column"
+            },
+            "direction": "column",
+            "splitPercentage": 29.078801331853498
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {
+    "globalVariable": 3
+  },
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": "Tab!6iymxh",
+    "second": "Tab!rigo45",
+    "direction": "row",
+    "splitPercentage": 38.020157565314875
+  }
+}
