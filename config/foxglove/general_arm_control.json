@@ -88,19 +88,19 @@
       "topic": "/arm/cmd_vel",
       "publishRate": 50,
       "upButton": {
-        "field": "linear-x",
+        "field": "linear-y",
         "value": 1
       },
       "downButton": {
-        "field": "linear-x",
+        "field": "linear-y",
         "value": -1
       },
       "leftButton": {
-        "field": "angular-x",
+        "field": "angular-y",
         "value": 1
       },
       "rightButton": {
-        "field": "angular-x",
+        "field": "angular-y",
         "value": -1
       },
       "foxglovePanelTitle": "Y & RY"
@@ -130,7 +130,7 @@
       "buttonText": "Publish",
       "buttonTooltip": "",
       "advancedView": true,
-      "value": "{\n  \"data\": \"\"\n}",
+      "value": "{\n  \"data\": \"disable\"\n}",
       "topicName": "/arm/control_mode",
       "datatype": "std_msgs/msg/String"
     },
@@ -191,6 +191,84 @@
       "xAxisVal": "timestamp",
       "sidebarDimension": 240
     },
+    "Gauge!lovam9": {
+      "path": "/joint_states.position[0:0]",
+      "minValue": -2.618,
+      "maxValue": 2.618,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J1-Base"
+    },
+    "Gauge!1nmqil5": {
+      "path": "/joint_states.position[3:3]",
+      "minValue": -1.745,
+      "maxValue": 1.745,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J4-Wrist1"
+    },
+    "Gauge!2g7jz3z": {
+      "path": "/joint_states.position[1:1]",
+      "minValue": 0,
+      "maxValue": 3.14,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J2-Shoulder"
+    },
+    "Gauge!1i0ocfq": {
+      "path": "/joint_states.position[4:4]",
+      "minValue": -1.22,
+      "maxValue": 1.22,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J5-Wrist2"
+    },
+    "Gauge!g2zzly": {
+      "path": "/joint_states.position[2:2]",
+      "minValue": -2.967,
+      "maxValue": 0,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J3-Elbow"
+    },
+    "Gauge!3u8wo3n": {
+      "path": "/joint_states.position[5:5]",
+      "minValue": -2.0944,
+      "maxValue": 2.0944,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J6-Wrist3"
+    },
     "RawMessages!wwdvfe": {
       "diffEnabled": false,
       "diffMethod": "custom",
@@ -205,7 +283,15 @@
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
       "topicPath": "/joint_states",
-      "fontSize": 12
+      "fontSize": 12,
+      "expansion": {
+        "header": "e",
+        "stamp~header": "e",
+        "name": "c",
+        "position": "e",
+        "velocity": "e",
+        "effort": "e"
+      }
     },
     "RawMessages!4a4oojf": {
       "diffEnabled": false,
@@ -213,6 +299,14 @@
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
       "topicPath": "/arm/end_pose",
+      "fontSize": 12
+    },
+    "RawMessages!3mk56j0": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/arm/pose_command",
       "fontSize": 12
     },
     "Tab!6iymxh": {
@@ -228,7 +322,7 @@
               "direction": "column"
             },
             "direction": "column",
-            "splitPercentage": 29.189789123196448
+            "splitPercentage": 32.230522945570975
           }
         },
         {
@@ -237,11 +331,12 @@
             "first": {
               "first": "Teleop!332xg7j",
               "second": "Teleop!6zmujw",
-              "direction": "column"
+              "direction": "column",
+              "splitPercentage": 49.022801302931605
             },
             "second": "Teleop!1ftq56i",
             "direction": "column",
-            "splitPercentage": 64.26193118756936
+            "splitPercentage": 65.95517609391676
           }
         },
         {
@@ -249,17 +344,44 @@
           "layout": {
             "first": "Publish!3rmz40",
             "second": "Parameters!1ijnmpc",
-            "direction": "column"
+            "direction": "column",
+            "splitPercentage": 42.857142857142854
           }
         }
       ]
     },
     "Tab!rigo45": {
-      "activeTabIdx": 0,
+      "activeTabIdx": 1,
       "tabs": [
         {
-          "title": "Graph",
+          "title": "Joint Graph",
           "layout": "Plot!8g0apu"
+        },
+        {
+          "title": "Joint Gauge",
+          "layout": {
+            "first": {
+              "first": "Gauge!lovam9",
+              "second": "Gauge!1nmqil5",
+              "direction": "column"
+            },
+            "second": {
+              "first": {
+                "first": "Gauge!2g7jz3z",
+                "second": "Gauge!1i0ocfq",
+                "direction": "column"
+              },
+              "second": {
+                "first": "Gauge!g2zzly",
+                "second": "Gauge!3u8wo3n",
+                "direction": "column"
+              },
+              "direction": "row",
+              "splitPercentage": 50.5859375
+            },
+            "direction": "row",
+            "splitPercentage": 34.77707006369427
+          }
         },
         {
           "title": "Raw",
@@ -267,11 +389,16 @@
             "first": "RawMessages!wwdvfe",
             "second": {
               "first": "RawMessages!1ub3kcn",
-              "second": "RawMessages!4a4oojf",
-              "direction": "column"
+              "second": {
+                "first": "RawMessages!4a4oojf",
+                "second": "RawMessages!3mk56j0",
+                "direction": "row"
+              },
+              "direction": "column",
+              "splitPercentage": 49.081803005008354
             },
             "direction": "column",
-            "splitPercentage": 29.078801331853498
+            "splitPercentage": 17.71978021978022
           }
         }
       ]
@@ -288,6 +415,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 38.020157565314875
+    "splitPercentage": 39.08045977011494
   }
 }
