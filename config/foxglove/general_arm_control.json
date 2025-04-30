@@ -1,7 +1,7 @@
 {
   "configById": {
     "Teleop!3wmdkht": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/joint/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "linear-z",
@@ -22,7 +22,7 @@
       "foxglovePanelTitle": "J1 & J2"
     },
     "Teleop!42ojkla": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/joint/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "linear-y",
@@ -43,7 +43,7 @@
       "foxglovePanelTitle": "J3 & J4"
     },
     "Teleop!3hjnu5m": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/joint/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "angular-y",
@@ -64,7 +64,7 @@
       "foxglovePanelTitle": "J5 & J6"
     },
     "Teleop!332xg7j": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/pose/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "linear-x",
@@ -85,7 +85,7 @@
       "foxglovePanelTitle": "X & RX"
     },
     "Teleop!6zmujw": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/pose/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "linear-y",
@@ -106,7 +106,7 @@
       "foxglovePanelTitle": "Y & RY"
     },
     "Teleop!1ftq56i": {
-      "topic": "/arm/cmd_vel",
+      "topic": "/arm/pose/cmd_vel",
       "publishRate": 50,
       "upButton": {
         "field": "linear-z",
@@ -126,16 +126,127 @@
       },
       "foxglovePanelTitle": "Z & RZ"
     },
-    "Publish!3rmz40": {
-      "buttonText": "Publish",
-      "buttonTooltip": "",
-      "advancedView": true,
-      "value": "{\n  \"data\": \"disable\"\n}",
-      "topicName": "/arm/control_mode",
-      "datatype": "std_msgs/msg/String"
-    },
     "Parameters!1ijnmpc": {
       "title": "Parameters"
+    },
+    "3D!16wm6qi": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 1.1312325470032822,
+        "phi": 61.67336407759277,
+        "thetaOffset": 35.39739566839026,
+        "targetOffset": [
+          -0.00208245609022569,
+          -0.0006831580450599942,
+          -2.6222808734289965e-17
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "meshUpAxis": "z_up",
+        "enableStats": false,
+        "ignoreColladaUpAxis": false
+      },
+      "transforms": {
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:link1": {
+          "visible": false
+        },
+        "frame:link2": {
+          "visible": false
+        },
+        "frame:link3": {
+          "visible": false
+        },
+        "frame:link4": {
+          "visible": false
+        },
+        "frame:link5": {
+          "visible": false
+        },
+        "frame:link6": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/arm/current_pose": {
+          "visible": false,
+          "axisScale": 0.1
+        },
+        "/arm/pose_command": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "6c161e98-9f27-43b9-80c7-fa40bb0821b2",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "40a77e21-76a7-4216-84a9-e8d3abe9c6f0": {
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "showAxis": false,
+          "axisScale": 0.2,
+          "showOutlines": true,
+          "opacity": 1,
+          "visible": true,
+          "frameLocked": true,
+          "instanceId": "40a77e21-76a7-4216-84a9-e8d3abe9c6f0",
+          "label": "URDF",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "topic",
+          "url": "",
+          "filePath": "",
+          "parameter": "",
+          "topic": "/robot_description",
+          "framePrefix": "",
+          "order": 1
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "foxglovePanelTitle": "Piper Arm"
     },
     "Plot!8g0apu": {
       "paths": [
@@ -282,10 +393,30 @@
       "diffMethod": "custom",
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
+      "topicPath": "/arm/joint_command",
+      "fontSize": 12,
+      "expansion": {
+        "header": "c",
+        "stamp~header": "e",
+        "joint_names": "c",
+        "points": "e",
+        "0~points": "e",
+        "positions~0~points": "e",
+        "velocities~0~points": "e",
+        "accelerations~0~points": "e",
+        "effort~0~points": "e",
+        "time_from_start~0~points": "c"
+      }
+    },
+    "RawMessages!1nsxni4": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
       "topicPath": "/joint_states",
       "fontSize": 12,
       "expansion": {
-        "header": "e",
+        "header": "c",
         "stamp~header": "e",
         "name": "c",
         "position": "e",
@@ -298,16 +429,30 @@
       "diffMethod": "custom",
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
-      "topicPath": "/arm/end_pose",
-      "fontSize": 12
+      "topicPath": "/arm/pose_command",
+      "fontSize": 12,
+      "expansion": {
+        "header": "c",
+        "stamp~header": "e",
+        "pose": "e",
+        "position~pose": "e",
+        "orientation~pose": "e"
+      }
     },
     "RawMessages!3mk56j0": {
       "diffEnabled": false,
       "diffMethod": "custom",
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
-      "topicPath": "/arm/pose_command",
-      "fontSize": 12
+      "topicPath": "/arm/current_pose",
+      "fontSize": 12,
+      "expansion": {
+        "header": "c",
+        "stamp~header": "e",
+        "pose": "e",
+        "position~pose": "e",
+        "orientation~pose": "e"
+      }
     },
     "Tab!6iymxh": {
       "activeTabIdx": 0,
@@ -341,18 +486,17 @@
         },
         {
           "title": "Config",
-          "layout": {
-            "first": "Publish!3rmz40",
-            "second": "Parameters!1ijnmpc",
-            "direction": "column",
-            "splitPercentage": 42.857142857142854
-          }
+          "layout": "Parameters!1ijnmpc"
         }
       ]
     },
     "Tab!rigo45": {
-      "activeTabIdx": 1,
+      "activeTabIdx": 0,
       "tabs": [
+        {
+          "title": "URDF",
+          "layout": "3D!16wm6qi"
+        },
         {
           "title": "Joint Graph",
           "layout": "Plot!8g0apu"
@@ -388,7 +532,11 @@
           "layout": {
             "first": "RawMessages!wwdvfe",
             "second": {
-              "first": "RawMessages!1ub3kcn",
+              "first": {
+                "first": "RawMessages!1ub3kcn",
+                "second": "RawMessages!1nsxni4",
+                "direction": "row"
+              },
               "second": {
                 "first": "RawMessages!4a4oojf",
                 "second": "RawMessages!3mk56j0",
@@ -405,7 +553,7 @@
     }
   },
   "globalVariables": {
-    "globalVariable": 3
+    "globalVariable": 1
   },
   "userNodes": {},
   "playbackConfig": {
@@ -415,6 +563,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 39.08045977011494
+    "splitPercentage": 50.152910667978176
   }
 }
