@@ -19,7 +19,7 @@ def generate_launch_description():
     - URDF state publisher uses /arm/joint_states to visualize the arm
     - Foxglove bridge allows visualization in Foxglove Studio
 
-    Note: Set parameter '/agilex_piper_arm.control_mode' to 0 for cartesian control and 1 for joint control.
+    Note: Set parameter '/agilex_piper_arm.motion_mode' to 0 for cartesian control and 1 for joint control.
     """
     # Define package directories
     arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
@@ -29,7 +29,7 @@ def generate_launch_description():
     arm_config = LaunchConfiguration('arm_config_file')
     can_interface = LaunchConfiguration('can_interface')
     arm_enabled = LaunchConfiguration('arm_enabled')
-    control_mode = LaunchConfiguration('control_mode')
+    motion_mode = LaunchConfiguration('motion_mode')
     listen_only = LaunchConfiguration('listen_only')
 
     # Declare launch arguments
@@ -52,9 +52,9 @@ def generate_launch_description():
     )
 
     declare_control_mode = DeclareLaunchArgument(
-        'control_mode',
+        'motion_mode',
         default_value='1',
-        description='Control mode: 0=Cartesian, 1=Joint'
+        description='Motion mode: 0=Cartesian, 1=Joint'
     )
 
     declare_listen_only = DeclareLaunchArgument(
@@ -101,7 +101,7 @@ def generate_launch_description():
             'config_file': arm_config,
             'can_interface': can_interface,
             'arm_enabled': arm_enabled,
-            'control_mode': control_mode,
+            'motion_mode': motion_mode,
             'listen_only': listen_only
         }],
         remappings=[

@@ -105,7 +105,7 @@ def generate_launch_description():
             'config_file': arm_config,
             'can_interface': can_interface,
             'arm_enabled': True,
-            'control_mode': 1,    # 1=Joint
+            'motion_mode': 1,    # 1=Joint
             'listen_only': True
         }],
         remappings=[
