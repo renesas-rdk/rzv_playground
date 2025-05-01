@@ -12,12 +12,14 @@ def generate_launch_description():
     Pipeline: teleop controller → arm controller → urdf visualization
 
     Topic flow:
-    - Teleop controller subscribes to: /arm/pose/cmd_vel, /arm/joint/cmd_vel, /joint_states, /arm/current_pose
+    - Teleop controller subscribes to: /arm/pose/cmd_vel, /arm/joint/cmd_vel, /arm/joint_states, /arm/current_pose
       and publishes: /arm/pose_command, /arm/joint_command
     - Arm controller subscribes to: /arm/pose_command, /arm/joint_command
-      and publishes: /joint_states, /arm/current_pose, /arm/status
-    - URDF state publisher uses joint_states to visualize the arm
+      and publishes: /arm/joint_states, /arm/current_pose, /arm/status
+    - URDF state publisher uses /arm/joint_states to visualize the arm
     - Foxglove bridge allows visualization in Foxglove Studio
+
+    Note: Set parameter '/agilex_piper_arm.control_mode' to 0 for cartesian control and 1 for joint control.
     """
     # Define package directories
     arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
@@ -62,7 +64,7 @@ def generate_launch_description():
     )
 
     # 1. Create teleop controller node
-    # SUBSCRIBES: /arm/pose/cmd_vel, /arm/joint/cmd_vel, /joint_states, /arm/current_pose
+    # SUBSCRIBES: /arm/pose/cmd_vel, /arm/joint/cmd_vel, /arm/joint_states, /arm/current_pose
     # PUBLISHES: /arm/pose_command, /arm/joint_command
     teleop_node = Node(
         package='arm_hand_control',
@@ -78,7 +80,7 @@ def generate_launch_description():
             # Input topics
             ('pose/cmd_vel', '/arm/pose/cmd_vel'),      # Pose twist commands
             ('joint/cmd_vel', '/arm/joint/cmd_vel'),    # Joint twist commands
-            ('joint_states', '/joint_states'),          # Joint state feedback
+            ('joint_states', '/arm/joint_states'),      # Joint state feedback
             ('current_pose', '/arm/current_pose'),      # Current end effector pose
 
             # Output topics
@@ -89,7 +91,7 @@ def generate_launch_description():
 
     # 2. Create arm controller node
     # SUBSCRIBES: /arm/pose_command, /arm/joint_command
-    # PUBLISHES: /joint_states, /arm/current_pose, /arm/status
+    # PUBLISHES: /arm/joint_states, /arm/current_pose, /arm/status
     arm_node = Node(
         package='arm_hand_control',
         executable='agilex_piper_arm',
@@ -108,14 +110,14 @@ def generate_launch_description():
             ('piper/joint_command', '/arm/joint_command'),    # Joint commands
 
             # Output feedback topics
-            ('joint_states', '/joint_states'),                # Joint state
+            ('piper/joint_states', '/arm/joint_states'),      # Joint state
             ('piper/current_pose', '/arm/current_pose'),      # Current end effector pose
             ('piper/status', '/arm/status')                   # Arm status
         ]
     )
 
     # 3. URDF state publisher for visualization
-    # SUBSCRIBES: /joint_states
+    # SUBSCRIBES: /arm/joint_states
     # PUBLISHES: /tf, /tf_static
     urdf_file = os.path.join(agilex_piper_pkg_dir, 'urdf', 'piper_no_gripper_description.urdf')
     with open(urdf_file, 'r') as file:
@@ -126,7 +128,10 @@ def generate_launch_description():
         executable='robot_state_publisher',
         name='robot_state_publisher',
         output='screen',
-        parameters=[{'robot_description': piper_description}]
+        parameters=[{'robot_description': piper_description}],
+        remappings=[
+            ('/joint_states', '/arm/joint_states')
+        ]
     )
 
     # 4. Foxglove bridge for visualization in Foxglove Studio
