@@ -132,13 +132,13 @@
     "3D!16wm6qi": {
       "cameraState": {
         "perspective": true,
-        "distance": 1.1312325470032822,
-        "phi": 61.67336407759277,
-        "thetaOffset": 35.39739566839026,
+        "distance": 1.7948966386139953,
+        "phi": 64.02323352928944,
+        "thetaOffset": -50.60782626372487,
         "targetOffset": [
-          -0.00208245609022569,
-          -0.0006831580450599942,
-          -2.6222808734289965e-17
+          -0.16978829890395125,
+          0.10602973153769782,
+          -2.63586362202375e-17
         ],
         "target": [
           0,
@@ -187,9 +187,20 @@
       "topics": {
         "/arm/current_pose": {
           "visible": false,
-          "axisScale": 0.1
+          "axisScale": 0.1,
+          "type": "axis"
         },
         "/arm/pose_command": {
+          "visible": false,
+          "axisScale": 0.1
+        },
+        "/initialpose": {
+          "visible": false
+        },
+        "/move_base_simple/goal": {
+          "visible": false
+        },
+        "/robot_description": {
           "visible": false
         }
       },
@@ -252,42 +263,42 @@
       "paths": [
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[0:0]",
+          "value": "/arm/joint_states.position[0:0]",
           "enabled": true,
           "color": "#4e98e2",
           "label": "J1"
         },
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[1:1]",
+          "value": "/arm/joint_states.position[1:1]",
           "enabled": true,
           "color": "#f5774d",
           "label": "J2"
         },
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[2:2]",
+          "value": "/arm/joint_states.position[2:2]",
           "enabled": true,
           "color": "#f7df71",
           "label": "J3"
         },
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[3:3]",
+          "value": "/arm/joint_states.position[3:3]",
           "enabled": true,
           "color": "#5cd6a9",
           "label": "J4"
         },
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[4:4]",
+          "value": "/arm/joint_states.position[4:4]",
           "enabled": true,
           "color": "#61cbff",
           "label": "J5"
         },
         {
           "timestampMethod": "receiveTime",
-          "value": "/joint_states.position[5:5]",
+          "value": "/arm/joint_states.position[5:5]",
           "enabled": true,
           "color": "#a395e2",
           "label": "J6"
@@ -303,7 +314,7 @@
       "sidebarDimension": 240
     },
     "Gauge!lovam9": {
-      "path": "/joint_states.position[0:0]",
+      "path": "/arm/joint_states.position[0:0]",
       "minValue": -2.618,
       "maxValue": 2.618,
       "colorMap": "turbo",
@@ -316,7 +327,7 @@
       "foxglovePanelTitle": "J1-Base"
     },
     "Gauge!1nmqil5": {
-      "path": "/joint_states.position[3:3]",
+      "path": "/arm/joint_states.position[3:3]",
       "minValue": -1.745,
       "maxValue": 1.745,
       "colorMap": "turbo",
@@ -329,7 +340,7 @@
       "foxglovePanelTitle": "J4-Wrist1"
     },
     "Gauge!2g7jz3z": {
-      "path": "/joint_states.position[1:1]",
+      "path": "/arm/joint_states.position[1:1]",
       "minValue": 0,
       "maxValue": 3.14,
       "colorMap": "turbo",
@@ -342,7 +353,7 @@
       "foxglovePanelTitle": "J2-Shoulder"
     },
     "Gauge!1i0ocfq": {
-      "path": "/joint_states.position[4:4]",
+      "path": "/arm/joint_states.position[4:4]",
       "minValue": -1.22,
       "maxValue": 1.22,
       "colorMap": "turbo",
@@ -355,7 +366,7 @@
       "foxglovePanelTitle": "J5-Wrist2"
     },
     "Gauge!g2zzly": {
-      "path": "/joint_states.position[2:2]",
+      "path": "/arm/joint_states.position[2:2]",
       "minValue": -2.967,
       "maxValue": 0,
       "colorMap": "turbo",
@@ -368,7 +379,7 @@
       "foxglovePanelTitle": "J3-Elbow"
     },
     "Gauge!3u8wo3n": {
-      "path": "/joint_states.position[5:5]",
+      "path": "/arm/joint_states.position[5:5]",
       "minValue": -2.0944,
       "maxValue": 2.0944,
       "colorMap": "turbo",
@@ -405,7 +416,7 @@
         "velocities~0~points": "e",
         "accelerations~0~points": "e",
         "effort~0~points": "e",
-        "time_from_start~0~points": "c"
+        "time_from_start~0~points": "e"
       }
     },
     "RawMessages!1nsxni4": {
@@ -413,10 +424,10 @@
       "diffMethod": "custom",
       "diffTopicPath": "",
       "showFullMessageForDiff": false,
-      "topicPath": "/joint_states",
+      "topicPath": "/arm/joint_states",
       "fontSize": 12,
       "expansion": {
-        "header": "c",
+        "header": "e",
         "stamp~header": "e",
         "name": "c",
         "position": "e",
@@ -455,7 +466,7 @@
       }
     },
     "Tab!6iymxh": {
-      "activeTabIdx": 0,
+      "activeTabIdx": 1,
       "tabs": [
         {
           "title": "TeleOp Joint",
@@ -563,6 +574,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 50.152910667978176
+    "splitPercentage": 47.081712062256805
   }
 }
