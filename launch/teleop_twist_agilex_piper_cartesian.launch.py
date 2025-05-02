@@ -11,20 +11,40 @@ from launch.launch_description_sources import FrontendLaunchDescriptionSource
 def generate_launch_description():
     """
     Launch teleop arm control with ROS2 cartesian controller and URDF visualization.
-    Pipeline: teleop controller → agilex_piper_arm (listen only) → ros2_control cartesian controller → hardware interface → urdf visualization
+    Pipeline: teleop controller → cartesian controller → hardware interface → urdf visualization
+              motion control handle (RViz interactive marker) → cartesian controller
 
     Topic flow:
     - Teleop controller subscribes to: /arm/pose/cmd_vel, /arm/joint_states, /arm/current_pose
       and publishes: /arm/pose_command
-    - Agilex piper arm subscribes to: /arm/pose_command (listen-only mode)
+    - Motion control handle provides interactive marker control in RViz
+      and publishes: /piper_motion_control_handle/target_frame
+    - Cartesian controller receives commands from two sources:
+      1. Direct relay from teleop: /arm/pose_command → /piper_cartesian_motion_controller/target_frame
+      2. Motion control handle: /piper_motion_control_handle/target_frame → /piper_cartesian_motion_controller/target_frame
+    - Agilex piper arm node runs in listen-only mode to monitor arm status
       and publishes: /arm/joint_states, /arm/current_pose, /arm/status
-    - Cartesian controller subscribes to: /arm/pose_command (via relay)
-      and publishes: joint commands to hardware interface
     - Hardware interface publishes: /joint_states
     - URDF state publisher uses /arm/joint_states to visualize the arm
-    - Foxglove bridge allows visualization in Foxglove Studio
 
-    Note: Node agilex_piper_arm is in listen-only mode and only publishes information for monitoring arm status.
+    Note: Both the teleop controller and the motion control handle (interactive marker) can control the arm
+    simultaneously through the cartesian controller. The arm node is in listen-only mode.
+
+    RViz2 Configuration for Interactive Markers:
+    To use the interactive markers for arm control:
+    1. Launch RViz2
+    2. Add Interactive Markers display type in RViz2
+    3. Set the Interactive Markers Namespace to '/piper_motion_control_handle'
+    4. Add RobotModel display to visualize the arm
+    5. Set the marker visible in the InteractiveMarkers display settings
+    The interactive marker will appear at the end effector position and can be used
+    to control the arm by dragging it to desired positions.
+
+    Important: When switching between control methods, deactivate the motion control handle
+    before using teleop control to avoid conflicting commands. This can be done with:
+    'ros2 control switch_controllers --deactivate piper_motion_control_handle'
+    To reactivate it later, use:
+    'ros2 control switch_controllers --activate piper_motion_control_handle'
     """
     # Define package directories
     arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
@@ -121,8 +141,6 @@ def generate_launch_description():
     )
 
     # 3. Controller manager and hardware interface
-    # SUBSCRIBES: Receives commands from cartesian controller
-    # PUBLISHES: Hardware commands to the physical robot
     control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
@@ -131,8 +149,6 @@ def generate_launch_description():
     )
 
     # 4. URDF state publisher
-    # SUBSCRIBES: /arm/joint_states
-    # PUBLISHES: /tf, /tf_static
     robot_state_pub_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -145,7 +161,6 @@ def generate_launch_description():
 
     # 5. Controller spawners
     # 5.1 Joint state broadcaster
-    # PUBLISHES: /joint_states
     joint_state_broadcaster_spawner = Node(
         package="controller_manager",
         executable="spawner",
@@ -153,28 +168,27 @@ def generate_launch_description():
     )
 
     # 5.2 Cartesian controller spawner
-    # SUBSCRIBES: /piper_cartesian_motion_controller/target_frame
-    # PUBLISHES: Joint commands to hardware interface
     cartesian_controller_spawner = Node(
         package="controller_manager",
         executable="spawner",
         arguments=["piper_cartesian_motion_controller", "--controller-manager", "/controller_manager"],
-        remappings=[
-            ('piper_cartesian_motion_controller/target_frame', '/arm/pose_command')
-        ]
     )
 
-    # 6. Foxglove bridge for visualization in Foxglove Studio
-    # BRIDGES: All relevant topics for visualization in Foxglove Studio
+    # 5.3 Motion control handle spawner (for interactive marker control in RViz)
+    motion_control_handle_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["piper_motion_control_handle", "--controller-manager", "/controller_manager"],
+    )
+
+    # 6. Foxglove bridge for visualization
     foxglove_bridge_launch = IncludeLaunchDescription(
         FrontendLaunchDescriptionSource(
             os.path.join(get_package_share_directory('foxglove_bridge'), 'launch', 'foxglove_bridge_launch.xml')
         )
     )
 
-    # 7. Topic bridge node to connect the topics
-    # SUBSCRIBES: /arm/pose_command
-    # PUBLISHES: /piper_cartesian_motion_controller/target_frame
+    # 7. Topic bridge: teleop to cartesian controller
     topic_bridge_node = Node(
         package='topic_tools',
         executable='relay',
@@ -187,11 +201,31 @@ def generate_launch_description():
         output='screen'
     )
 
+    # 8. Topic bridge: motion control handle to cartesian controller
+    motion_handle_to_cartesian_relay = Node(
+        package='topic_tools',
+        executable='relay',
+        name='motion_handle_to_cartesian_relay',
+        parameters=[{
+            'input_topic': '/piper_motion_control_handle/target_frame',
+            'output_topic': '/piper_cartesian_motion_controller/target_frame',
+            'type': 'geometry_msgs/msg/PoseStamped'
+        }],
+        output='screen'
+    )
+
     # Define launch sequence with proper dependencies
     delay_cartesian_controller_spawner = RegisterEventHandler(
         event_handler=OnProcessExit(
             target_action=joint_state_broadcaster_spawner,
             on_exit=[cartesian_controller_spawner],
+        )
+    )
+
+    delay_motion_control_handle_spawner = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=cartesian_controller_spawner,
+            on_exit=[motion_control_handle_spawner],
         )
     )
 
@@ -208,6 +242,8 @@ def generate_launch_description():
         robot_state_pub_node,                 # URDF visualization
         joint_state_broadcaster_spawner,      # Joint state broadcaster
         delay_cartesian_controller_spawner,   # Cartesian controller (with dependency)
-        topic_bridge_node,                    # Topic bridge for pose command
+        delay_motion_control_handle_spawner,  # Motion control handle (with dependency)
+        topic_bridge_node,                    # Topic bridge: teleop → cartesian controller
+        motion_handle_to_cartesian_relay,     # Topic bridge: motion control handle → cartesian controller
         foxglove_bridge_launch,               # Visualization bridge
     ])

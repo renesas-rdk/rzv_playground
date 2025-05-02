@@ -9,6 +9,7 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <!-- Core dependencies -->
   <exec_depend>rzv_model</exec_depend>
   <exec_depend>rzv_object_detection</exec_depend>
   <exec_depend>rzv_pose_estimation</exec_depend>
@@ -19,6 +20,13 @@
   <exec_depend>image_publisher</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>foxglove_bridge</exec_depend>
+
+  <!-- Agilex Piper arm control dependencies -->
+  <exec_depend>agilex_piper_ros2_controllers</exec_depend>
+  <exec_depend>agilex_piper_urdf</exec_depend>
+  <exec_depend>topic_tools</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

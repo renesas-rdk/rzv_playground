@@ -129,16 +129,32 @@
     "Parameters!1ijnmpc": {
       "title": "Parameters"
     },
+    "CallService!43rc050": {
+      "requestPayload": "{\n  \"activate_controllers\": [\n    \"piper_motion_control_handle\"\n  ],\n  \"deactivate_controllers\": [\n  ],\n  \"strictness\": 0,\n  \"activate_asap\": false,\n  \"timeout\": {\n    \"sec\": 0,\n    \"nsec\": 0\n  }\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/controller_manager/switch_controller",
+      "buttonText": "Activate Motion Handle",
+      "editingMode": false
+    },
+    "CallService!2mtouac": {
+      "requestPayload": "{\n  \"activate_controllers\": [\n  ],\n  \"deactivate_controllers\": [\n    \"piper_motion_control_handle\"\n  ],\n  \"strictness\": 0,\n  \"activate_asap\": false,\n  \"timeout\": {\n    \"sec\": 0,\n    \"nsec\": 0\n  }\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/controller_manager/switch_controller",
+      "buttonText": "Deactivate Motion Handle",
+      "editingMode": false
+    },
     "3D!16wm6qi": {
       "cameraState": {
         "perspective": true,
-        "distance": 1.7948966386139953,
-        "phi": 64.02323352928944,
-        "thetaOffset": -50.60782626372487,
+        "distance": 1.9888051397378135,
+        "phi": 61.10036478774612,
+        "thetaOffset": -50.12068147346844,
         "targetOffset": [
-          -0.16978829890395125,
-          0.10602973153769782,
-          -2.63586362202375e-17
+          -0.2057922813605802,
+          0.08294444185770908,
+          -2.840263353183727e-17
         ],
         "target": [
           0,
@@ -201,6 +217,9 @@
           "visible": false
         },
         "/robot_description": {
+          "visible": false
+        },
+        "/piper_motion_control_handle/target_frame": {
           "visible": false
         }
       },
@@ -496,8 +515,16 @@
           }
         },
         {
-          "title": "Config",
+          "title": "Parameter",
           "layout": "Parameters!1ijnmpc"
+        },
+        {
+          "title": "Service",
+          "layout": {
+            "first": "CallService!43rc050",
+            "second": "CallService!2mtouac",
+            "direction": "column"
+          }
         }
       ]
     },
@@ -574,6 +601,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 47.081712062256805
+    "splitPercentage": 46.02879169108101
   }
 }
