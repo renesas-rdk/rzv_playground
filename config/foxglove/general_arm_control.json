@@ -145,16 +145,34 @@
       "buttonText": "Deactivate Motion Handle",
       "editingMode": false
     },
+    "Publish!2fdvs2e": {
+      "buttonText": "pose_command",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746239323,\n      \"nsec\": 743132404\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.20,\n      \"y\": 0.0,\n      \"z\": 0.20\n    },\n    \"orientation\": {\n      \"x\": 0.0,\n      \"y\": 1.0,\n      \"z\": 0.0,\n      \"w\": 0.0\n    }\n  }\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/arm/pose_command",
+      "datatype": "geometry_msgs/msg/PoseStamped"
+    },
+    "Publish!1nzt86i": {
+      "buttonText": "Joint Zero",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746238713,\n      \"nsec\": 182694789\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"joint1\",\n    \"joint2\",\n    \"joint3\",\n    \"joint4\",\n    \"joint5\",\n    \"joint6\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"velocities\": [\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 0,\n        \"nsec\": 5000000\n      }\n    }\n  ]\n}",
+      "foxglovePanelTitle": "Joint Zero",
+      "topicName": "/arm/joint_command",
+      "datatype": "trajectory_msgs/msg/JointTrajectory"
+    },
     "3D!16wm6qi": {
       "cameraState": {
         "perspective": true,
-        "distance": 1.9888051397378135,
-        "phi": 61.10036478774612,
-        "thetaOffset": -50.12068147346844,
+        "distance": 1.1907711021081497,
+        "phi": 61.10036478774604,
+        "thetaOffset": -50.12068147346843,
         "targetOffset": [
-          -0.2057922813605802,
-          0.08294444185770908,
-          -2.840263353183727e-17
+          -0.11872199170945852,
+          0.18214275115024903,
+          -2.840065943286643e-17
         ],
         "target": [
           0,
@@ -485,7 +503,7 @@
       }
     },
     "Tab!6iymxh": {
-      "activeTabIdx": 1,
+      "activeTabIdx": 0,
       "tabs": [
         {
           "title": "TeleOp Joint",
@@ -524,6 +542,15 @@
             "first": "CallService!43rc050",
             "second": "CallService!2mtouac",
             "direction": "column"
+          }
+        },
+        {
+          "title": "Publish",
+          "layout": {
+            "first": "Publish!2fdvs2e",
+            "second": "Publish!1nzt86i",
+            "direction": "column",
+            "splitPercentage": 85.92896174863388
           }
         }
       ]
@@ -601,6 +628,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 46.02879169108101
+    "splitPercentage": 38
   }
 }
