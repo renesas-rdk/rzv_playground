@@ -146,10 +146,19 @@
       "editingMode": false
     },
     "Publish!2fdvs2e": {
+      "buttonText": "joint_command",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1748022571,\n      \"nsec\": 267501278\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"joint1\",\n    \"joint2\",\n    \"joint3\",\n    \"joint4\",\n    \"joint5\",\n    \"joint6\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"velocities\": [\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 0,\n        \"nsec\": 5000000\n      }\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/arm/joint_command",
+      "datatype": "trajectory_msgs/msg/JointTrajectory"
+    },
+    "Publish!2z95ebj": {
       "buttonText": "pose_command",
       "buttonTooltip": "",
       "advancedView": true,
-      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746239323,\n      \"nsec\": 743132404\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.20,\n      \"y\": 0.0,\n      \"z\": 0.20\n    },\n    \"orientation\": {\n      \"x\": 0.0,\n      \"y\": 1.0,\n      \"z\": 0.0,\n      \"w\": 0.0\n    }\n  }\n}",
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746239323,\n      \"nsec\": 743132404\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.20,\n      \"y\": 0.00,\n      \"z\": 0.10\n    },\n    \"orientation\": {\n      \"x\": 0.0,\n      \"y\": 1.0,\n      \"z\": 0.0,\n      \"w\": 0.0\n    }\n  }\n}",
       "foxglovePanelTitle": "",
       "topicName": "/arm/pose_command",
       "datatype": "geometry_msgs/msg/PoseStamped"
@@ -165,19 +174,18 @@
     },
     "3D!16wm6qi": {
       "cameraState": {
+        "distance": 1.1312325470026592,
         "perspective": true,
-        "distance": 1.1907711021081497,
-        "phi": 61.10036478774604,
-        "thetaOffset": -50.12068147346843,
-        "targetOffset": [
-          -0.11872199170945852,
-          0.18214275115024903,
-          -2.840065943286643e-17
-        ],
+        "phi": 61.10036478774564,
         "target": [
           0,
           0,
           0
+        ],
+        "targetOffset": [
+          -0.13804505435839723,
+          0.17202914479494877,
+          -2.9162195999775916e-17
         ],
         "targetOrientation": [
           0,
@@ -185,6 +193,7 @@
           0,
           1
         ],
+        "thetaOffset": -50.120681473468764,
         "fovy": 45,
         "near": 0.5,
         "far": 5000
@@ -343,7 +352,7 @@
       ],
       "showXAxisLabels": true,
       "showYAxisLabels": true,
-      "showLegend": false,
+      "showLegend": true,
       "legendDisplay": "floating",
       "showPlotValuesInLegend": false,
       "isSynced": true,
@@ -502,6 +511,112 @@
         "orientation~pose": "e"
       }
     },
+    "Indicator!2rjq201": {
+      "path": "/arm/status.data[0]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#da1919",
+          "label": "Standby"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#68e24a",
+          "label": "CAN Instruction"
+        },
+        {
+          "operator": "=",
+          "rawValue": "2",
+          "color": "#4403fa",
+          "label": "Teaching"
+        }
+      ],
+      "foxglovePanelTitle": "Control Mode"
+    },
+    "Indicator!4b771yo": {
+      "path": "/arm/status.data[1]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#da1919",
+          "label": "Emergency Stop"
+        },
+        {
+          "operator": "=",
+          "rawValue": "4",
+          "color": "#4403fa",
+          "label": "Target Angle Limit"
+        },
+        {
+          "operator": "=",
+          "rawValue": "5",
+          "color": "#539cb5",
+          "label": "Joint Comm Exeption"
+        },
+        {
+          "operator": "=",
+          "rawValue": "7",
+          "color": "#47ddd1",
+          "label": "Collision"
+        },
+        {
+          "operator": "=",
+          "rawValue": "9",
+          "color": "#da1919",
+          "label": "Joint Abnormal"
+        }
+      ],
+      "foxglovePanelTitle": "Arm Status"
+    },
+    "Indicator!2gaodd5": {
+      "path": "/arm/status.data[6]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "Comm Error",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        }
+      ],
+      "foxglovePanelTitle": "Communication"
+    },
+    "Indicator!15wg901": {
+      "path": "/arm/status.data[7]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "Joint Angle Limit Exceeded",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        }
+      ],
+      "foxglovePanelTitle": "Joint Angle Limit"
+    },
     "Tab!6iymxh": {
       "activeTabIdx": 0,
       "tabs": [
@@ -547,16 +662,21 @@
         {
           "title": "Publish",
           "layout": {
-            "first": "Publish!2fdvs2e",
+            "first": {
+              "first": "Publish!2fdvs2e",
+              "second": "Publish!2z95ebj",
+              "direction": "row",
+              "splitPercentage": 51.935936793508006
+            },
             "second": "Publish!1nzt86i",
             "direction": "column",
-            "splitPercentage": 85.92896174863388
+            "splitPercentage": 88.02992518703242
           }
         }
       ]
     },
     "Tab!rigo45": {
-      "activeTabIdx": 0,
+      "activeTabIdx": 4,
       "tabs": [
         {
           "title": "URDF",
@@ -613,6 +733,24 @@
             "direction": "column",
             "splitPercentage": 17.71978021978022
           }
+        },
+        {
+          "title": "Status",
+          "layout": {
+            "first": "Indicator!2rjq201",
+            "second": {
+              "first": "Indicator!4b771yo",
+              "second": {
+                "first": "Indicator!2gaodd5",
+                "second": "Indicator!15wg901",
+                "direction": "column"
+              },
+              "direction": "column",
+              "splitPercentage": 30.71786310517528
+            },
+            "direction": "column",
+            "splitPercentage": 23.885714285714286
+          }
         }
       ]
     }
@@ -628,6 +766,6 @@
     "first": "Tab!6iymxh",
     "second": "Tab!rigo45",
     "direction": "row",
-    "splitPercentage": 38
+    "splitPercentage": 44.90909090909091
   }
 }
