@@ -10,16 +10,17 @@ from launch.launch_description_sources import FrontendLaunchDescriptionSource
 
 def generate_launch_description():
     """
-    Debug launch for hand landmark twist publisher.
-    Pipeline: camera → hand landmark estimation → hand twist publisher → visualization
+    Debug launch for hand landmark twist publisher with gesture control visualization.
+    Pipeline: camera → hand landmark estimation → hand twist publisher + gesture actions → visualization
 
     Topic flow:
     - Camera publishes: /image_raw
     - Hand landmark estimation subscribes to: /image_raw
       and publishes: /hand_landmark_estimation/bounding_box, /hand_landmark_estimation/hand_landmarks
     - Hand twist publisher subscribes to: /hand_landmark_estimation/hand_landmarks
-      and publishes: /pose/cmd_vel
-    - Visualization nodes for debugging landmarks and twist commands
+      and publishes: /pose/cmd_vel, sends gesture actions via /execute_gesture
+    - Gesture action server handles gesture execution and publishes: /joint_states
+    - Virtual hand visualization for debugging gesture control
     """
     # Create LaunchConfiguration objects for customizable parameters
     video_device = LaunchConfiguration('video_device', default='/dev/video0')
@@ -41,6 +42,7 @@ def generate_launch_description():
     # Define package directories
     arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
     foxglove_keypoint_pkg_dir = get_package_share_directory('foxglove_keypoint_publisher')
+    inspire_pkg_dir = get_package_share_directory('inspire_rh56_urdf')
 
     # Set TVM_NUM_THREADS environment variable for hand landmark estimation
     set_tvm_threads = SetEnvironmentVariable('TVM_NUM_THREADS', '2')
@@ -86,6 +88,7 @@ def generate_launch_description():
     # 3. Hand landmark twist publisher (DEBUG TARGET)
     # SUBSCRIBES: /hand_landmark_estimation/hand_landmarks
     # PUBLISHES: /pose/cmd_vel
+    # SENDS ACTIONS: /execute_gesture (three_finger_grasp)
     hand_twist_publisher_node = Node(
         package='arm_hand_control',
         executable='hand_landmark_twist_publisher',
@@ -106,8 +109,96 @@ def generate_launch_description():
         arguments=['--ros-args', '--log-level', 'INFO']
     )
 
-    # 4. Visualization nodes for debugging
-    # 4.1 Bounding box visualization
+    # 4. Hand gesture interpreter for gesture action processing
+    # SUBSCRIBES: /execute_gesture (action server)
+    # PUBLISHES: /joint_states
+    hand_config_path = os.path.join(arm_control_pkg_dir, 'config/hand/inspire_rh56.yaml')
+    hand_interpreter_node = Node(
+        package='arm_hand_control',
+        executable='hand_gesture_interpreter',
+        name='hand_gesture_interpreter',
+        output='screen',
+        parameters=[{
+            'config_file': hand_config_path,
+            'auto_demo_enabled': False,
+        }],
+    )
+
+    # 4.1 Real hand control - Inspire RH56 DexHand
+    # SUBSCRIBES: /joint_states (implicitly through the node)
+    # CONTROLS: Physical Inspire RH56 hand connected via serial
+    inspire_rh56_node = Node(
+        package='arm_hand_control',
+        executable='inspire_rh56_dexhand',
+        name='inspire_rh56_dexhand_node',
+        parameters=[
+            {'config_file': hand_config_path,
+             'serial_port': '/dev/ttyUSB0',
+             'command_threshold': 0}
+        ],
+        output='screen'
+    )
+
+    # 5. Virtual hand visualization for debugging gesture control
+    # 5.1 Right hand URDF publisher
+    # SUBSCRIBES: /joint_states
+    # PUBLISHES: /tf, /tf_static (for right hand visualization)
+    right_hand_urdf = os.path.join(inspire_pkg_dir, 'urdf', 'inspire_hand_right.urdf')
+    with open(right_hand_urdf, 'r') as file:
+        right_hand_description = file.read()
+
+    right_hand_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='right_hand_state_publisher',
+        output='screen',
+        parameters=[
+            {'robot_description': right_hand_description},
+            {'frame_prefix': 'right_hand/'}
+        ],
+        remappings=[
+            ('/robot_description', '/right_hand/robot_description')
+        ]
+    )
+
+    # 5.2 Left hand URDF publisher
+    # SUBSCRIBES: /joint_states
+    # PUBLISHES: /tf, /tf_static (for left hand visualization)
+    left_hand_urdf = os.path.join(inspire_pkg_dir, 'urdf', 'inspire_hand_left.urdf')
+    with open(left_hand_urdf, 'r') as file:
+        left_hand_description = file.read()
+
+    left_hand_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='left_hand_state_publisher',
+        output='screen',
+        parameters=[
+            {'robot_description': left_hand_description},
+            {'frame_prefix': 'left_hand/'}
+        ],
+        remappings=[
+            ('/robot_description', '/left_hand/robot_description')
+        ]
+    )
+
+    # 5.3 Create reference frames for both hands
+    world_frame_publisher_right = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='world_frame_publisher_right',
+        arguments=['0', '0', '0', '0', '0', '0', '1', 'camera', 'right_hand/base']
+    )
+
+    world_frame_publisher_left = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='world_frame_publisher_left',
+        arguments=['0', '0', '0', '0', '0', '0', '1', 'camera', 'left_hand/base']
+    )
+
+    # 6. Visualization nodes for debugging landmarks
+    # 6.1 Bounding box visualization
     # SUBSCRIBES: /hand_landmark_estimation/bounding_box
     # PUBLISHES: /bbox_visualization
     bbox_config_path = os.path.join(foxglove_keypoint_pkg_dir, 'config/poses/bounding_box.yaml')
@@ -123,7 +214,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    # 4.2 Hand landmarks visualization
+    # 6.2 Hand landmarks visualization
     # SUBSCRIBES: /hand_landmark_estimation/hand_landmarks
     # PUBLISHES: /landmarks_visualization
     landmark_config_path = os.path.join(foxglove_keypoint_pkg_dir, 'config/poses/hand_landmarks.yaml')
@@ -139,7 +230,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    # 5. Foxglove bridge for visualization in Foxglove Studio
+    # 7. Foxglove bridge for visualization in Foxglove Studio
     # BRIDGES: All relevant topics for visualization in Foxglove Studio
     foxglove_bridge_launch = IncludeLaunchDescription(
         FrontendLaunchDescriptionSource(
@@ -156,15 +247,23 @@ def generate_launch_description():
         # 2. Environment configuration
         set_tvm_threads,                      # Set TVM_NUM_THREADS environment variable
 
-        # 3. Pipeline nodes - in processing order
+        # 3. Core pipeline nodes - in processing order
         camera_node,                          # Image source
-        hand_landmark_estimation_node,        # Hand detection and landmark
-        hand_twist_publisher_node,            # DEBUG TARGET: Hand twist publisher
+        hand_landmark_estimation_node,        # Hand detection and landmark estimation
+        hand_twist_publisher_node,            # DEBUG TARGET: Hand twist + gesture publisher
+        hand_interpreter_node,                # Gesture action server
+        inspire_rh56_node,                    # Physical hand control
 
-        # 4. Visualization nodes for debugging
+        # 4. Virtual hand visualization for gesture debugging
+        right_hand_publisher,                 # Right hand URDF visualization
+        left_hand_publisher,                  # Left hand URDF visualization
+        world_frame_publisher_right,          # Right hand reference frame
+        world_frame_publisher_left,           # Left hand reference frame
+
+        # 5. Landmark visualization nodes for debugging
         foxglove_hand_bbox_publisher_node,    # Bounding box visualization
         foxglove_hand_landmark_publisher_node, # Hand landmarks visualization
 
-        # 5. Visualization tools
+        # 6. Visualization tools
         foxglove_bridge_launch,               # Visualization bridge
     ])
