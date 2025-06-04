@@ -5,6 +5,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.substitutions import LaunchConfiguration, TextSubstitution
 from launch_ros.actions import Node
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
+import xacro
 
 def generate_launch_description():
     """
@@ -41,7 +42,7 @@ def generate_launch_description():
 
     declare_can_interface = DeclareLaunchArgument(
         'can_interface',
-        default_value='can0',
+        default_value='can2',
         description='CAN interface to use for the arm controller'
     )
 
@@ -119,16 +120,15 @@ def generate_launch_description():
     # 3. URDF state publisher for visualization
     # SUBSCRIBES: /arm/joint_states
     # PUBLISHES: /tf, /tf_static
-    urdf_file = os.path.join(agilex_piper_pkg_dir, 'urdf', 'piper_no_gripper_description.urdf')
-    with open(urdf_file, 'r') as file:
-        piper_description = file.read()
+    xacro_file = os.path.join(agilex_piper_pkg_dir, 'urdf', 'agilex_piper_arm_only.urdf.xacro')
+    robot_description_raw = xacro.process_file(xacro_file).toxml()
 
     robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
         name='robot_state_publisher',
         output='screen',
-        parameters=[{'robot_description': piper_description}],
+        parameters=[{'robot_description': robot_description_raw}],
         remappings=[
             ('/joint_states', '/arm/joint_states')
         ]

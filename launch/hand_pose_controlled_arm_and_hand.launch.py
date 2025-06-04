@@ -7,6 +7,7 @@ from launch.actions import SetEnvironmentVariable
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
+import xacro
 
 def generate_launch_description():
     """
@@ -102,7 +103,7 @@ def generate_launch_description():
             'initial_pose_y': 0.00,
             'initial_pose_z': 0.20,
             'initial_pose_roll': 3.14159,  # 180 degrees
-            'initial_pose_pitch': 0.5236,  # 30 degrees
+            'initial_pose_pitch': 0.00,    # 0.5236,  # 30 degrees
             'initial_pose_yaw': 3.14159,   # 180 degrees
             'max_pose_x': 0.40,
             'max_pose_y': 0.30,
@@ -172,16 +173,15 @@ def generate_launch_description():
     )
 
     # 7. URDF state publisher for arm visualization
-    urdf_file = os.path.join(agilex_piper_pkg_dir, 'urdf', 'piper_no_gripper_description.urdf')
-    with open(urdf_file, 'r') as file:
-        piper_description = file.read()
+    xacro_file = os.path.join(agilex_piper_pkg_dir, 'urdf', 'agilex_piper_arm_only.urdf.xacro')
+    robot_description_raw = xacro.process_file(xacro_file).toxml()
 
     robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
         name='robot_state_publisher',
         output='screen',
-        parameters=[{'robot_description': piper_description}],
+        parameters=[{'robot_description': robot_description_raw}],
         remappings=[
             ('/joint_states', '/arm/joint_states')
         ]
