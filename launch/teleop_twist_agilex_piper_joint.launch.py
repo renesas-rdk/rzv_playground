@@ -37,7 +37,7 @@ def generate_launch_description():
     # Declare launch arguments
     declare_can_interface = DeclareLaunchArgument(
         'can_interface',
-        default_value='can0',
+        default_value='can2',
         description='CAN interface to use for the arm controller'
     )
 
