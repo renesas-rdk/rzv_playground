@@ -110,11 +110,16 @@ def generate_launch_description():
             'max_pose_z': 0.30,
             'min_pose_x': 0.10,
             'min_pose_y': -0.10,
-            'min_pose_z': 0.10
+            'min_pose_z': 0.10,
+            'max_gripper_position': 0.04, # in meters
+            'min_gripper_position': 0.0,  # in meters
+            'max_gripper_effort': 1.0,    # in Newtons
+            'gripper_command_threshold': 0.05
         }],
         remappings=[
             ('/hand_landmarks', '/hand_landmark_estimation/hand_landmarks'),
             ('/target_pose', '/arm/pose_command'),
+            ('/gripper_command', '/arm/gripper_command'),
         ],
         output='screen',
         arguments=['--ros-args', '--log-level', 'INFO']
@@ -135,6 +140,7 @@ def generate_launch_description():
         }],
         remappings=[
             ('piper/pose_command', '/arm/pose_command'),
+            ('piper/gripper_command', '/arm/gripper_command'),
             ('piper/joint_states', '/arm/joint_states'),
             ('piper/current_pose', '/arm/current_pose'),
             ('piper/status', '/arm/status')
