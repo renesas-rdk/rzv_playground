@@ -109,9 +109,11 @@ def generate_launch_description():
             # Input command topics
             ('piper/pose_command', '/arm/pose_command'),      # Pose commands
             ('piper/joint_command', '/arm/joint_command'),    # Joint commands
+            ('piper/gripper_command', '/arm/gripper_command'),# Gripper commands
 
             # Output feedback topics
             ('piper/joint_states', '/arm/joint_states'),      # Joint state
+            ('piper/gripper_joint_states', '/arm/gripper_joint_states'),  # Gripper joint state
             ('piper/current_pose', '/arm/current_pose'),      # Current end effector pose
             ('piper/status', '/arm/status')                   # Arm status
         ]
