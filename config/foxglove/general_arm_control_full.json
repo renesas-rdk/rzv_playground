@@ -177,19 +177,18 @@
     },
     "3D!23gs6fg": {
       "cameraState": {
+        "distance": 1.5388995055339094,
         "perspective": true,
-        "distance": 1.7948966386166907,
-        "phi": 74.4694533762064,
-        "thetaOffset": 5.643086816723141,
-        "targetOffset": [
-          0.19341424353932166,
-          0.7723911448008871,
-          -2.788140887538891e-19
-        ],
+        "phi": 74.46945337620632,
         "target": [
           0,
           0,
           0
+        ],
+        "targetOffset": [
+          0.013818849622601896,
+          0.4312163753885706,
+          6.965729213562899e-19
         ],
         "targetOrientation": [
           0,
@@ -197,6 +196,7 @@
           0,
           1
         ],
+        "thetaOffset": 5.643086816723409,
         "fovy": 45,
         "near": 0.5,
         "far": 5000
@@ -269,6 +269,51 @@
       "title": "Parameters"
     },
     "CallService!44cd42r": {
+      "requestPayload": "{\n  \"data\": true\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/piper/enable_arm",
+      "buttonText": "Enable Arm",
+      "editingMode": false,
+      "foxglovePanelTitle": "Enable Arm"
+    },
+    "CallService!3k73xjs": {
+      "requestPayload": "{\n  \"data\": false\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/piper/enable_arm",
+      "buttonText": "Disable Arm",
+      "editingMode": false,
+      "foxglovePanelTitle": "Disable Arm"
+    },
+    "CallService!ly1rlb": {
+      "requestPayload": "{}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/piper/home",
+      "buttonText": "Return Home",
+      "editingMode": false,
+      "foxglovePanelTitle": "Return Home"
+    },
+    "CallService!2mdyhq": {
+      "requestPayload": "{\n  \"data\": false\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/piper/set_motion_mode",
+      "buttonText": "Cartesian Mode",
+      "editingMode": false,
+      "foxglovePanelTitle": "Cartesian Mode"
+    },
+    "CallService!46gzrab": {
+      "requestPayload": "{\n  \"data\": true\n}",
+      "layout": "vertical",
+      "timeoutSeconds": 10,
+      "serviceName": "/piper/set_motion_mode",
+      "buttonText": "Joint Mode",
+      "editingMode": false,
+      "foxglovePanelTitle": "Joint Mode"
+    },
+    "CallService!33g7joy": {
       "requestPayload": "{\n  \"activate_controllers\": [\n    \"piper_motion_control_handle\"\n  ],\n  \"deactivate_controllers\": [\n  ],\n  \"strictness\": 0,\n  \"activate_asap\": false,\n  \"timeout\": {\n    \"sec\": 0,\n    \"nsec\": 0\n  }\n}",
       "layout": "vertical",
       "timeoutSeconds": 10,
@@ -297,19 +342,19 @@
       "buttonText": "pose_command",
       "buttonTooltip": "",
       "advancedView": true,
-      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746239323,\n      \"nsec\": 743132404\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.25,\n      \"y\": 0.00,\n      \"z\": 0.20\n    },\n    \"orientation\": {\n      \"x\": 0.0,\n      \"y\": 1.0,\n      \"z\": 0.0,\n      \"w\": 0.0\n    }\n  }\n}",
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746239323,\n      \"nsec\": 743132404\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.20,\n      \"y\": 0.00,\n      \"z\": 0.20\n    },\n    \"orientation\": {\n      \"x\": 0.0,\n      \"y\": 1.0,\n      \"z\": 0.0,\n      \"w\": 0.05\n    }\n  }\n}",
       "foxglovePanelTitle": "",
       "topicName": "/arm/pose_command",
       "datatype": "geometry_msgs/msg/PoseStamped"
     },
-    "Publish!mhxpuh": {
-      "buttonText": "Joint Zero",
+    "Publish!3wgikew": {
+      "buttonText": "gripper_distance",
       "buttonTooltip": "",
-      "advancedView": false,
-      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 1746238713,\n      \"nsec\": 182694789\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"joint1\",\n    \"joint2\",\n    \"joint3\",\n    \"joint4\",\n    \"joint5\",\n    \"joint6\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"velocities\": [\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 0,\n        \"nsec\": 5000000\n      }\n    }\n  ]\n}",
-      "foxglovePanelTitle": "Joint Zero",
-      "topicName": "/arm/joint_command",
-      "datatype": "trajectory_msgs/msg/JointTrajectory"
+      "advancedView": true,
+      "value": "{\n  \"position\": 0.05,\n  \"max_effort\": 0.5\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/arm/gripper_command",
+      "datatype": "control_msgs/msg/GripperCommand"
     },
     "Plot!8g0apu": {
       "paths": [
@@ -444,6 +489,28 @@
       "foxglovePanelTitle": "J6-Wrist3"
     },
     "Indicator!2fqxmnd": {
+      "path": "/arm/status.data[8]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#da1919",
+          "label": "Disabled"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#68e24a",
+          "label": "Enabled"
+        }
+      ],
+      "foxglovePanelTitle": "Arm Enabled"
+    },
+    "Indicator!3el82p2": {
       "path": "/arm/status.data[0]",
       "style": "bulb",
       "fontSize": 24,
@@ -472,6 +539,28 @@
       "foxglovePanelTitle": "Control Mode"
     },
     "Indicator!3bzi3fu": {
+      "path": "/arm/status.data[9]",
+      "style": "bulb",
+      "fontSize": 24,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Cartesian Mode"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#d9d118",
+          "label": "Joint Mode"
+        }
+      ],
+      "foxglovePanelTitle": "Motion Mode"
+    },
+    "Indicator!rmiklu": {
       "path": "/arm/status.data[1]",
       "style": "bulb",
       "fontSize": 24,
@@ -624,7 +713,7 @@
       }
     },
     "Tab!6iymxh": {
-      "activeTabIdx": 1,
+      "activeTabIdx": 0,
       "tabs": [
         {
           "title": "TeleOp Joint",
@@ -665,7 +754,7 @@
       ]
     },
     "Tab!48gwq7u": {
-      "activeTabIdx": 0,
+      "activeTabIdx": 2,
       "tabs": [
         {
           "title": "3D",
@@ -678,23 +767,47 @@
         {
           "title": "Service",
           "layout": {
-            "first": "CallService!44cd42r",
+            "first": {
+              "first": {
+                "first": {
+                  "first": {
+                    "first": "CallService!44cd42r",
+                    "second": "CallService!3k73xjs",
+                    "direction": "row"
+                  },
+                  "second": "CallService!ly1rlb",
+                  "direction": "column",
+                  "splitPercentage": 52.80178527526147
+                },
+                "second": {
+                  "first": "CallService!2mdyhq",
+                  "second": "CallService!46gzrab",
+                  "direction": "row"
+                },
+                "direction": "column",
+                "splitPercentage": 72.49283667621775
+              },
+              "second": "CallService!33g7joy",
+              "direction": "column",
+              "splitPercentage": 78.13084112149534
+            },
             "second": "CallService!233kdxy",
-            "direction": "column"
+            "direction": "column",
+            "splitPercentage": 82.94573643410853
           }
         },
         {
           "title": "Publish",
           "layout": {
-            "first": {
-              "first": "Publish!3kjojs4",
-              "second": "Publish!1zmflnn",
+            "first": "Publish!3kjojs4",
+            "second": {
+              "first": "Publish!1zmflnn",
+              "second": "Publish!3wgikew",
               "direction": "row",
-              "splitPercentage": 51.935936793508006
+              "splitPercentage": 50.91812413978315
             },
-            "second": "Publish!mhxpuh",
-            "direction": "column",
-            "splitPercentage": 88.02992518703242
+            "direction": "row",
+            "splitPercentage": 36.05153356269673
           }
         }
       ]
@@ -745,9 +858,17 @@
         {
           "title": "Status",
           "layout": {
-            "first": "Indicator!2fqxmnd",
+            "first": {
+              "first": "Indicator!2fqxmnd",
+              "second": "Indicator!3el82p2",
+              "direction": "row"
+            },
             "second": {
-              "first": "Indicator!3bzi3fu",
+              "first": {
+                "first": "Indicator!3bzi3fu",
+                "second": "Indicator!rmiklu",
+                "direction": "row"
+              },
               "second": {
                 "first": "Indicator!2j0aft2",
                 "second": "Indicator!e1etrt",
@@ -791,7 +912,8 @@
     }
   },
   "globalVariables": {
-    "globalVariable": 1
+    "globalVariable": 1,
+    "gripper_distance": 2
   },
   "userNodes": {},
   "playbackConfig": {
@@ -803,7 +925,8 @@
       "second": {
         "first": "Tab!dprh45",
         "second": "Tab!48gwq7u",
-        "direction": "column"
+        "direction": "column",
+        "splitPercentage": 49.18518518518519
       },
       "direction": "row",
       "splitPercentage": 31.200754500157473
@@ -815,7 +938,7 @@
           "first": "Tab!2vc8z7u",
           "second": "Tab!4f6sh64",
           "direction": "row",
-          "splitPercentage": 74.23510466988729
+          "splitPercentage": 49.690538218161834
         },
         "direction": "column"
       },
