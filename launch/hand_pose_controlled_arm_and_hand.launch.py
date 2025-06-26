@@ -62,9 +62,9 @@ def generate_launch_description():
     )
 
     # Package directories
-    arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
     foxglove_keypoint_pkg_dir = get_package_share_directory('foxglove_keypoint_publisher')
     agilex_piper_pkg_dir = get_package_share_directory('agilex_piper_urdf')
+    inspire_rh56_pkg_dir = get_package_share_directory('inspire_rh56_dexhand')
 
     # Environment setup
     set_tvm_threads = SetEnvironmentVariable('TVM_NUM_THREADS', '2')
@@ -172,7 +172,7 @@ def generate_launch_description():
         name='hand_gesture_interpreter',
         output='screen',
         parameters=[{
-            'config_file': os.path.join(arm_control_pkg_dir, 'config/hand/inspire_rh56.yaml'),
+            'config_file': os.path.join(inspire_rh56_pkg_dir, 'config/inspire_rh56.yaml'),
             'auto_demo_enabled': False,
         }],
         remappings=[
@@ -182,11 +182,11 @@ def generate_launch_description():
 
     # 6. Physical hand controller - Inspire RH56 DexHand
     inspire_rh56_node = Node(
-        package='arm_hand_control',
+        package='inspire_rh56_dexhand',
         executable='inspire_rh56_dexhand',
         name='inspire_rh56_dexhand_node',
         parameters=[{
-            'config_file': os.path.join(arm_control_pkg_dir, 'config/hand/inspire_rh56.yaml'),
+            'config_file': os.path.join(inspire_rh56_pkg_dir, 'config/inspire_rh56.yaml'),
             'serial_port': '/dev/ttyUSB0',
             'command_threshold': 0
         }],
