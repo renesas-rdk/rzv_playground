@@ -28,7 +28,7 @@ from launch.launch_description_sources import FrontendLaunchDescriptionSource
 def generate_launch_description():
     """
     Launch teleop arm control with ROS2 joint trajectory controller and URDF visualization.
-    Pipeline: teleop controller → agilex_piper_arm (listen only) → ros2_control joint trajectory controller → hardware interface → urdf visualization
+    Pipeline: teleop controller → agilex_piper_arm_node (listen only) → ros2_control joint trajectory controller → hardware interface → urdf visualization
 
     Topic flow:
     - Teleop controller subscribes to: /arm/joint/cmd_vel, /arm/joint_states, /arm/current_pose
@@ -41,12 +41,8 @@ def generate_launch_description():
     - URDF state publisher uses /arm/joint_states to visualize the arm
     - Foxglove bridge allows visualization in Foxglove Studio
 
-    Note: Node agilex_piper_arm is in listen-only mode and only publishes information for monitoring arm status.
+    Note: Node agilex_piper_arm_node is in listen-only mode and only publishes information for monitoring arm status.
     """
-    # Define package directories
-    arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
-    agilex_controllers_pkg_dir = get_package_share_directory('agilex_piper_ros2_controllers')
-
     # Set up launch arguments
     can_interface = LaunchConfiguration('can_interface')
     arm_config = LaunchConfiguration('arm_config_file')
@@ -60,7 +56,8 @@ def generate_launch_description():
 
     declare_arm_config = DeclareLaunchArgument(
         'arm_config_file',
-        default_value=TextSubstitution(text=os.path.join(arm_control_pkg_dir, 'config/arm/agilex_piper.yaml')),
+        default_value=TextSubstitution(text=os.path.join(
+            get_package_share_directory('agilex_piper_arm'), 'config/agilex_piper.yaml')),
         description='Path to the arm configuration file'
     )
 
@@ -114,9 +111,9 @@ def generate_launch_description():
     # SUBSCRIBES: /arm/pose_command, /arm/joint_command
     # PUBLISHES: /arm/joint_states, /arm/current_pose, /arm/status
     arm_node = Node(
-        package='arm_hand_control',
-        executable='agilex_piper_arm',
-        name='agilex_piper_arm',
+        package='agilex_piper_arm',
+        executable='agilex_piper_arm_node',
+        name='agilex_piper_arm_node',
         output='screen',
         parameters=[{
             'config_file': arm_config,

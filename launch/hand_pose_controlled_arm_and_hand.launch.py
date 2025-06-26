@@ -144,12 +144,13 @@ def generate_launch_description():
 
     # 4. Arm controller - Handle target pose commands
     arm_node = Node(
-        package='arm_hand_control',
-        executable='agilex_piper_arm',
-        name='agilex_piper_arm',
+        package='agilex_piper_arm',
+        executable='agilex_piper_arm_node',
+        name='agilex_piper_arm_node',
         output='screen',
         parameters=[{
-            'config_file': os.path.join(arm_control_pkg_dir, 'config/arm/agilex_piper.yaml'),
+            'config_file': os.path.join(
+                get_package_share_directory('agilex_piper_arm'), 'config/agilex_piper.yaml'),
             'can_interface': can_interface,
             'arm_enabled': True,
             'motion_mode': 0,  # Cartesian mode for pose control

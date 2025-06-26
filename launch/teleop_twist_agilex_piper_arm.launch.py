@@ -37,10 +37,9 @@ def generate_launch_description():
     - URDF state publisher uses /arm/joint_states to visualize the arm
     - Foxglove bridge allows visualization in Foxglove Studio
 
-    Note: Set parameter '/agilex_piper_arm.motion_mode' to 0 for cartesian control and 1 for joint control.
+    Note: Set parameter '/agilex_piper_arm_node.motion_mode' to 0 for cartesian control and 1 for joint control.
     """
     # Define package directories
-    arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
     agilex_piper_pkg_dir = get_package_share_directory('agilex_piper_urdf')
 
     # Set up launch arguments
@@ -53,7 +52,8 @@ def generate_launch_description():
     # Declare launch arguments
     declare_arm_config = DeclareLaunchArgument(
         'arm_config_file',
-        default_value=TextSubstitution(text=os.path.join(arm_control_pkg_dir, 'config/arm/agilex_piper.yaml')),
+        default_value=TextSubstitution(text=os.path.join(
+            get_package_share_directory('agilex_piper_arm'), 'config/agilex_piper.yaml')),
         description='Path to the arm configuration file'
     )
 
@@ -111,9 +111,9 @@ def generate_launch_description():
     # SUBSCRIBES: /arm/pose_command, /arm/joint_command
     # PUBLISHES: /arm/joint_states, /arm/current_pose, /arm/status
     arm_node = Node(
-        package='arm_hand_control',
-        executable='agilex_piper_arm',
-        name='agilex_piper_arm',
+        package='agilex_piper_arm',
+        executable='agilex_piper_arm_node',
+        name='agilex_piper_arm_node',
         output='screen',
         parameters=[{
             'config_file': arm_config,

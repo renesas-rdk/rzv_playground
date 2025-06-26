@@ -67,10 +67,10 @@ def generate_launch_description():
     )
 
     # Arm control arguments
-    arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
     declare_arm_config = DeclareLaunchArgument(
         'arm_config_file',
-        default_value=TextSubstitution(text=os.path.join(arm_control_pkg_dir, 'config/arm/agilex_piper.yaml')),
+        default_value=TextSubstitution(text=os.path.join(
+            get_package_share_directory('agilex_piper_arm'), 'config/agilex_piper.yaml')),
         description='Path to the arm configuration file'
     )
 
@@ -184,9 +184,9 @@ def generate_launch_description():
 
     # 5. Arm controller
     arm_node = Node(
-        package='arm_hand_control',
-        executable='agilex_piper_arm',
-        name='agilex_piper_arm',
+        package='agilex_piper_arm',
+        executable='agilex_piper_arm_node',
+        name='agilex_piper_arm_node',
         output='screen',
         parameters=[{
             'config_file': arm_config,

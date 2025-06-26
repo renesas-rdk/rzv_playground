@@ -63,10 +63,6 @@ def generate_launch_description():
     To reactivate it later, use:
     'ros2 control switch_controllers --activate piper_motion_control_handle'
     """
-    # Define package directories
-    arm_control_pkg_dir = get_package_share_directory('arm_hand_control')
-    agilex_controllers_pkg_dir = get_package_share_directory('agilex_piper_ros2_controllers')
-
     # Set up launch arguments
     can_interface = LaunchConfiguration('can_interface')
     arm_config = LaunchConfiguration('arm_config_file')
@@ -80,7 +76,8 @@ def generate_launch_description():
 
     declare_arm_config = DeclareLaunchArgument(
         'arm_config_file',
-        default_value=TextSubstitution(text=os.path.join(arm_control_pkg_dir, 'config/arm/agilex_piper.yaml')),
+        default_value=TextSubstitution(text=os.path.join(
+            get_package_share_directory('agilex_piper_arm'), 'config/agilex_piper.yaml')),
         description='Path to the arm configuration file'
     )
 
@@ -134,9 +131,9 @@ def generate_launch_description():
     # SUBSCRIBES: /arm/pose_command, /arm/joint_command
     # PUBLISHES: /arm/joint_states, /arm/current_pose, /arm/status
     arm_node = Node(
-        package='arm_hand_control',
-        executable='agilex_piper_arm',
-        name='agilex_piper_arm',
+        package='agilex_piper_arm',
+        executable='agilex_piper_arm_node',
+        name='agilex_piper_arm_node',
         output='screen',
         parameters=[{
             'config_file': arm_config,
