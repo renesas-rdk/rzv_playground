@@ -29,17 +29,17 @@ import xacro
 def generate_launch_description():
     """
     Hand pose-controlled arm and hand launch file using direct pose commands.
-    Pipeline: camera → hand landmark estimation → hand pose publisher → arm controller + gesture actions → physical hardware
+    Pipeline: camera → hand landmark estimation → hand pose publisher → arm controller → physical hardware
 
     Topic flow:
     - Camera publishes: /image_raw
     - Hand landmark estimation subscribes to: /image_raw
       and publishes: /hand_landmark_estimation/bounding_box, /hand_landmark_estimation/hand_landmarks
     - Hand pose publisher subscribes to: /hand_landmark_estimation/hand_landmarks
-      and publishes: /arm/pose_command, sends gesture actions via /execute_gesture
-    - Arm controller subscribes to: /arm/pose_command
+      and publishes: /arm/pose_command, and /gripper_command
+    - Arm controller subscribes to: /arm/pose_command and /gripper_command
       and publishes: /arm/joint_states, /arm/current_pose, /arm/status
-    - Hand gesture interpreter handles /execute_gesture actions
+    - Hand gesture interpreter subscribes to: /gripper_command
       and publishes: /hand/joint_states for hand control
     - Physical hand controller subscribes to: /hand/joint_states
     """
@@ -105,6 +105,17 @@ def generate_launch_description():
     )
 
     # 3. Hand landmark pose publisher - Convert hand landmarks to target poses + gesture actions
+    # Based on mounted end-effector, set the following value:
+    # 1) In case of dexterous hand:
+    #    initial_pose_z: 0.26
+    #    initial_pose_pitch: 0.7854 # i.e. 45 degrees
+    #    max_pose_z: 0.35
+    #    min_pose_z: 0.15
+    # 2) In case of gripper:
+    #    initial_pose_z: 0.20
+    #    initial_pose_pitch: 0.0 # i.e. 0 degrees
+    #    max_pose_z: 0.30
+    #    min_pose_z: 0.10
     hand_pose_publisher_node = Node(
         package='arm_hand_control',
         executable='hand_landmark_pose_publisher',
@@ -118,16 +129,16 @@ def generate_launch_description():
             'target_frame': 'base_link',
             'initial_pose_x': 0.25,
             'initial_pose_y': 0.00,
-            'initial_pose_z': 0.20,
+            'initial_pose_z': 0.26,
             'initial_pose_roll': 3.14159,  # 180 degrees
-            'initial_pose_pitch': 0.00,    # 0.5236,  # 30 degrees
+            'initial_pose_pitch': 0.7854,  # 0.7854 is 45 degrees
             'initial_pose_yaw': 3.14159,   # 180 degrees
             'max_pose_x': 0.40,
             'max_pose_y': 0.30,
-            'max_pose_z': 0.30,
+            'max_pose_z': 0.35,
             'min_pose_x': 0.10,
             'min_pose_y': -0.10,
-            'min_pose_z': 0.10,
+            'min_pose_z': 0.15,
             'max_gripper_position': 0.04, # in meters
             'min_gripper_position': 0.0,  # in meters
             'max_gripper_effort': 1.0,    # in Newtons
@@ -174,9 +185,11 @@ def generate_launch_description():
         parameters=[{
             'config_file': os.path.join(inspire_rh56_pkg_dir, 'config/inspire_rh56.yaml'),
             'auto_demo_enabled': False,
+            'gripper_max_range': 0.04 # in meters
         }],
         remappings=[
-            ('/joint_states', '/hand/joint_states')
+            ('/joint_states', '/hand/joint_states'),
+            ('/gripper_command', '/arm/gripper_command')
         ]
     )
 
