@@ -22,6 +22,7 @@ from launch_ros.actions import Node
 from launch.actions import IncludeLaunchDescription
 from launch.actions import SetEnvironmentVariable
 from launch.actions import DeclareLaunchArgument
+from launch.actions import OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
 import xacro
@@ -47,6 +48,7 @@ def generate_launch_description():
     # Launch Configuration objects
     video_device = LaunchConfiguration('video_device')
     can_interface = LaunchConfiguration('can_interface')
+    end_effector_type = LaunchConfiguration('end_effector_type')
 
     # Parameters
     video_device_arg = DeclareLaunchArgument(
@@ -59,6 +61,13 @@ def generate_launch_description():
         'can_interface',
         default_value='can2',
         description='CAN interface to use for the arm controller'
+    )
+
+    declare_end_effector_type = DeclareLaunchArgument(
+        'end_effector_type',
+        default_value='piper_gripper',
+        description='Type of end effector: inspire_rh56_hand or piper_gripper',
+        choices=['inspire_rh56_hand', 'piper_gripper']
     )
 
     # Package directories
@@ -105,52 +114,74 @@ def generate_launch_description():
     )
 
     # 3. Hand landmark pose publisher - Convert hand landmarks to target poses + gesture actions
-    # Based on mounted end-effector, set the following value:
-    # 1) In case of dexterous hand:
-    #    initial_pose_z: 0.26
-    #    initial_pose_pitch: 0.7854 # i.e. 45 degrees
-    #    max_pose_z: 0.35
-    #    min_pose_z: 0.15
-    # 2) In case of gripper:
-    #    initial_pose_z: 0.20
-    #    initial_pose_pitch: 0.0 # i.e. 0 degrees
-    #    max_pose_z: 0.30
-    #    min_pose_z: 0.10
-    hand_pose_publisher_node = Node(
-        package='arm_hand_control',
-        executable='hand_landmark_pose_publisher',
-        name='hand_landmark_pose_publisher',
-        parameters=[{
-            'smoothing_factor': 0.8,
-            'position_scale': 1.0,
-            'dead_zone_threshold': 0.01,
-            'camera_width': 640.0,
-            'camera_height': 480.0,
-            'target_frame': 'base_link',
-            'initial_pose_x': 0.25,
-            'initial_pose_y': 0.00,
-            'initial_pose_z': 0.26,
-            'initial_pose_roll': 3.14159,  # 180 degrees
-            'initial_pose_pitch': 0.7854,  # 0.7854 is 45 degrees
-            'initial_pose_yaw': 3.14159,   # 180 degrees
-            'max_pose_x': 0.40,
-            'max_pose_y': 0.30,
-            'max_pose_z': 0.35,
-            'min_pose_x': 0.10,
-            'min_pose_y': -0.10,
-            'min_pose_z': 0.15,
-            'max_gripper_position': 0.04, # in meters
-            'min_gripper_position': 0.0,  # in meters
-            'max_gripper_effort': 1.0,    # in Newtons
-            'gripper_command_threshold': 0.05
-        }],
-        remappings=[
-            ('/hand_landmarks', '/hand_landmark_estimation/hand_landmarks'),
-            ('/target_pose', '/arm/pose_command'),
-            ('/gripper_command', '/arm/gripper_command'),
-        ],
-        output='screen',
-        arguments=['--ros-args', '--log-level', 'INFO']
+    # Configure parameters based on end effector type
+    def get_pose_params(context):
+        effector = context.launch_configurations['end_effector_type']
+        if effector == 'inspire_rh56_hand':
+            return {
+                'smoothing_factor': 0.8,
+                'position_scale': 1.0,
+                'dead_zone_threshold': 0.01,
+                'camera_width': 640.0,
+                'camera_height': 480.0,
+                'target_frame': 'base_link',
+                'initial_pose_x': 0.25,
+                'initial_pose_y': 0.00,
+                'initial_pose_z': 0.26,
+                'initial_pose_roll': 3.14159,  # 180 degrees
+                'initial_pose_pitch': 0.7854,  # 45 degrees
+                'initial_pose_yaw': 3.14159,   # 180 degrees
+                'max_pose_x': 0.40,
+                'max_pose_y': 0.30,
+                'max_pose_z': 0.35,
+                'min_pose_x': 0.10,
+                'min_pose_y': -0.10,
+                'min_pose_z': 0.15,
+                'max_gripper_position': 0.04, # in meters
+                'min_gripper_position': 0.0,  # in meters
+                'max_gripper_effort': 1.0,    # in Newtons
+                'gripper_command_threshold': 0.05
+            }
+        else:  # piper_gripper
+            return {
+                'smoothing_factor': 0.8,
+                'position_scale': 1.0,
+                'dead_zone_threshold': 0.01,
+                'camera_width': 640.0,
+                'camera_height': 480.0,
+                'target_frame': 'base_link',
+                'initial_pose_x': 0.25,
+                'initial_pose_y': 0.00,
+                'initial_pose_z': 0.20,
+                'initial_pose_roll': 3.14159,  # 180 degrees
+                'initial_pose_pitch': 0.0,     # 0 degrees
+                'initial_pose_yaw': 3.14159,   # 180 degrees
+                'max_pose_x': 0.40,
+                'max_pose_y': 0.30,
+                'max_pose_z': 0.30,
+                'min_pose_x': 0.10,
+                'min_pose_y': -0.10,
+                'min_pose_z': 0.10,
+                'max_gripper_position': 0.04, # in meters
+                'min_gripper_position': 0.0,  # in meters
+                'max_gripper_effort': 1.0,    # in Newtons
+                'gripper_command_threshold': 0.05
+            }
+
+    hand_pose_publisher_node = OpaqueFunction(
+        function=lambda context: [Node(
+            package='arm_hand_control',
+            executable='hand_landmark_pose_publisher',
+            name='hand_landmark_pose_publisher',
+            parameters=[get_pose_params(context)],
+            remappings=[
+                ('/hand_landmarks', '/hand_landmark_estimation/hand_landmarks'),
+                ('/target_pose', '/arm/pose_command'),
+                ('/gripper_command', '/arm/gripper_command'),
+            ],
+            output='screen',
+            arguments=['--ros-args', '--log-level', 'INFO']
+        )]
     )
 
     # 4. Arm controller - Handle target pose commands
@@ -249,6 +280,7 @@ def generate_launch_description():
         # Launch arguments
         video_device_arg,
         declare_can_interface,
+        declare_end_effector_type,
 
         # Environment setup
         set_tvm_threads,
