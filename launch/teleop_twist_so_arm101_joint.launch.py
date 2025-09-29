@@ -19,10 +19,6 @@
 """
 Launch file for SO ARM101 with teleop twist joint jogging control.
 
-This launch file combines:
-- Teleop twist controller for joint jogging via keyboard/gamepad input
-- SO ARM101 joint position control launch file (as sub-launch)
-
 Pipeline: teleop controller → so_arm101_joint_position_controller → hardware interface
 
 Topic flow:
@@ -31,10 +27,28 @@ Topic flow:
 - Joint position controller executes position commands on SO ARM101 hardware
 - Foxglove bridge provides web-based visualization
 
+Parameters:
+  serial_port (string, default='/dev/ttyACM0'):
+    Serial port for hardware communication (e.g., '/dev/ttyACM0', '/dev/ttyUSB0', '/dev/ttyUSB1').
+    USB-to-serial adapters are typically '/dev/ttyUSB*', direct USB connections '/dev/ttyACM*'.
+
+  use_mock_hardware (bool, default='false'):
+    Enable mock hardware simulation for testing without physical robot.
+    Set to 'true' for safe testing and development.
+
+  calibration_file (string, default=''):
+    Path to joint calibration file for improved accuracy (optional).
+    Leave empty to use default calibration values.
+
 Usage:
-  # For physical robot with serial interface:
+  # For physical robot with default serial interface:
   ros2 launch rzv_playground teleop_twist_so_arm101_joint.launch.py
+
+  # For physical robot with custom serial interface:
   ros2 launch rzv_playground teleop_twist_so_arm101_joint.launch.py serial_port:=/dev/ttyUSB1
+
+  # For physical robot with calibration file:
+  ros2 launch rzv_playground teleop_twist_so_arm101_joint.launch.py calibration_file:=/path/to/calibration.yaml
 
   # For SIMULATION/TESTING without physical robot (RECOMMENDED for testing):
   ros2 launch rzv_playground teleop_twist_so_arm101_joint.launch.py use_mock_hardware:=true
@@ -44,7 +58,7 @@ Usage:
   For optimal Foxglove visualization, import the configuration file:
   config/foxglove/so_arm101.json (contains pre-configured panels and layouts)
 
-Test joint jogging with keyboard commands:
+Test joint jogging with twist commands:
   # Move shoulder_pan joint (using twist angular.z):
   ros2 topic pub --rate 10 /arm/joint/cmd_vel geometry_msgs/msg/Twist "{angular: {z: 0.2}}"
 
@@ -72,7 +86,7 @@ Test joint jogging with keyboard commands:
     angular: {x: 0.0, y: 0.0, z: 0.0}
   }"
 
-or publish similar topic from Foxglove Teleop panel
+or publish similar topics from Foxglove Teleop panel
 
 Joint names for SO ARM101:
   - shoulder_pan   (Base rotation)     → Twist angular.z
@@ -88,7 +102,26 @@ Twist to Joint Mapping (based on teleop_twist_controller implementation):
   - Joint 4 (wrist_flex): linear.x * joint_vel_scale
   - Joint 5 (wrist_roll): angular.x * joint_vel_scale
 
-NOTE: Use 'use_mock_hardware:=true' for simulation or safe testing without physical hardware!
+Test gripper control:
+  # Use position command interface (0.0 = closed, 1.0 = fully open):
+  ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.5]}"
+
+  # Close gripper:
+  ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.0]}"
+
+  # Open gripper:
+  ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [1.0]}"
+
+Monitoring:
+  # Check current joint positions:
+  ros2 topic echo /joint_states
+
+  # Monitor joint position commands:
+  ros2 topic echo /so_arm101_joint_position_controller/commands
+
+Observe the arm moving in Foxglove Studio.
+
+NOTE: Use 'use_mock_hardware:=true' for safe testing without physical hardware!
 """
 
 import os

@@ -19,10 +19,6 @@
 """
 Launch file for SO ARM101 with teleop twist cartesian control.
 
-This launch file combines:
-- Teleop twist controller for cartesian pose control via keyboard/gamepad input
-- SO ARM101 cartesian motion control launch file (as sub-launch)
-
 Pipeline: teleop controller → so_arm101_cartesian_motion_controller → hardware interface
 
 Topic flow:
@@ -31,10 +27,28 @@ Topic flow:
 - Cartesian motion controller executes pose commands on SO ARM101 hardware
 - Foxglove bridge provides web-based visualization
 
+Parameters:
+  serial_port (string, default='/dev/ttyACM0'):
+    Serial port for hardware communication (e.g., '/dev/ttyACM0', '/dev/ttyUSB0', '/dev/ttyUSB1').
+    USB-to-serial adapters are typically '/dev/ttyUSB*', direct USB connections '/dev/ttyACM*'.
+
+  use_mock_hardware (bool, default='false'):
+    Enable mock hardware simulation for testing without physical robot.
+    Set to 'true' for safe testing and development.
+
+  calibration_file (string, default=''):
+    Path to joint calibration file for improved accuracy (optional).
+    Leave empty to use default calibration values.
+
 Usage:
-  # For physical robot with serial interface:
+  # For physical robot with default serial interface:
   ros2 launch rzv_playground teleop_twist_so_arm101_cartesian.launch.py
+
+  # For physical robot with custom serial interface:
   ros2 launch rzv_playground teleop_twist_so_arm101_cartesian.launch.py serial_port:=/dev/ttyUSB1
+
+  # For physical robot with calibration file:
+  ros2 launch rzv_playground teleop_twist_so_arm101_cartesian.launch.py calibration_file:=/path/to/calibration.yaml
 
   # For SIMULATION/TESTING without physical robot (RECOMMENDED for testing):
   ros2 launch rzv_playground teleop_twist_so_arm101_cartesian.launch.py use_mock_hardware:=true
@@ -44,7 +58,38 @@ Usage:
   For optimal Foxglove visualization, import the configuration file:
   config/foxglove/so_arm101.json (contains pre-configured panels and layouts)
 
-Test cartesian movement from Foxglove Teleop panel
+Test cartesian movement with twist commands:
+  # Move end effector forward/backward (X axis):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+
+  # Move end effector left/right (Y axis):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{linear: {y: 0.1}}"
+
+  # Move end effector up/down (Z axis):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{linear: {z: 0.1}}"
+
+  # Rotate around X axis (roll):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{angular: {x: 0.1}}"
+
+  # Rotate around Y axis (pitch):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{angular: {y: 0.1}}"
+
+  # Rotate around Z axis (yaw):
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{angular: {z: 0.1}}"
+
+  # Combined movement:
+  ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{
+    linear: {x: 0.1, y: 0.1, z: 0.1},
+    angular: {x: 0.05, y: 0.05, z: 0.05}
+  }"
+
+  # Stop movement:
+  ros2 topic pub --once /arm/pose/cmd_vel geometry_msgs/msg/Twist "{
+    linear: {x: 0.0, y: 0.0, z: 0.0},
+    angular: {x: 0.0, y: 0.0, z: 0.0}
+  }"
+
+or publish similar topics from Foxglove Teleop panel
 
 Twist to Cartesian Mapping (based on teleop_twist_controller implementation):
   - Linear X: Forward/backward movement of end effector
@@ -54,11 +99,35 @@ Twist to Cartesian Mapping (based on teleop_twist_controller implementation):
   - Angular Y: Pitch rotation around Y axis
   - Angular Z: Yaw rotation around Z axis
 
-Control gripper separately:
-  # Use position command interface:
+Test gripper control:
+  # Use position command interface (0.0 = closed, 1.0 = fully open):
   ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.5]}"
 
-NOTE: Use 'use_mock_hardware:=true' for simulation or safe testing without physical hardware!
+  # Close gripper:
+  ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.0]}"
+
+  # Open gripper:
+  ros2 topic pub --once /so_arm101_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [1.0]}"
+
+Direct Cartesian control (alternative to teleop):
+  ros2 topic pub --once /so_arm101_cartesian_motion_controller/target_frame geometry_msgs/msg/PoseStamped "{
+    header: {frame_id: 'base_link'},
+    pose: {
+      position: {x: 0.2, y: 0.0, z: 0.2},
+      orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+    }
+  }"
+
+Monitoring:
+  # Check current joint positions:
+  ros2 topic echo /joint_states
+
+  # Monitor cartesian pose feedback:
+  ros2 topic echo /so_arm101_cartesian_motion_controller/current_pose
+
+Observe the arm moving in Foxglove Studio.
+
+NOTE: Use 'use_mock_hardware:=true' for safe testing without physical hardware!
 """
 
 import os

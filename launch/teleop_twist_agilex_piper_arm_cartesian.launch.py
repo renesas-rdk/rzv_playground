@@ -19,9 +19,6 @@
 """
 Launch file for Agilex Piper Arm with teleop twist cartesian control.
 
-This launch file combines:
-- Teleop twist controller for cartesian pose control via keyboard/gamepad input
-- Agilex Piper Arm cartesian motion control launch file (as sub-launch)
 
 Pipeline: teleop controller → agilex_piper_cartesian_motion_controller → hardware interface
 
@@ -30,6 +27,19 @@ Topic flow:
   and publishes directly to: /agilex_piper_cartesian_motion_controller/target_frame (geometry_msgs/msg/PoseStamped)
 - Cartesian motion controller executes pose commands on Agilex Piper Arm hardware
 - Foxglove bridge provides web-based visualization
+
+Parameters:
+  can_interface (string, default='can2'):
+    CAN interface name for hardware communication (e.g., 'can0', 'can1', 'can2').
+    Only relevant when use_mock_hardware=false.
+
+  use_mock_hardware (bool, default='false'):
+    Enable mock hardware simulation for testing without physical robot.
+    Set to 'true' for safe testing and development.
+
+  include_gripper (bool, default='true'):
+    Include gripper controller and action adapter in the system.
+    When enabled, provides both action (/gripper_cmd) and topic (/gripper_command) interfaces.
 
 Usage:
   # For physical robot with CAN interface:
@@ -47,7 +57,7 @@ Usage:
   For optimal Foxglove visualization, import the configuration file:
   config/foxglove/arm_ros2_control.json (contains pre-configured panels and layouts)
 
-Test cartesian movement with keyboard commands:
+Test cartesian movement with twist commands:
   # Move end effector forward/backward (X axis):
   ros2 topic pub --rate 10 /arm/pose/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
 
@@ -72,7 +82,7 @@ Test cartesian movement with keyboard commands:
     angular: {x: 0.05, y: 0.05, z: 0.05}
   }"
 
-or publish similar topic from Foxglove Teleop panel
+or publish similar topics from Foxglove Teleop panel
 
 Twist to Cartesian Mapping (based on teleop_twist_controller implementation):
   - Linear X: Forward/backward movement of end effector
@@ -84,7 +94,11 @@ Twist to Cartesian Mapping (based on teleop_twist_controller implementation):
 
 Test gripper commands (when include_gripper=true):
   # Use standard gripper action interface (position = total opening width):
-  ros2 action send_goal /agilex_piper_gripper_action_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.05, max_effort: 10.0}}"
+  ros2 action send_goal /gripper_cmd \
+    control_msgs/action/ParallelGripperCommand "{command: {position: [0.05], effort: [10.0]}}"
+
+  # Or use topic interface:
+  ros2 topic pub /gripper_command control_msgs/msg/GripperCommand "{position: 0.05, max_effort: 10.0}"
 
 Direct Cartesian control (alternative to teleop):
   ros2 topic pub --once /agilex_piper_cartesian_motion_controller/target_frame geometry_msgs/msg/PoseStamped "{
@@ -95,7 +109,18 @@ Direct Cartesian control (alternative to teleop):
     }
   }"
 
-NOTE: Use 'use_mock_hardware:=true' for simulation or safe testing without physical hardware!
+Test extended arm features with GPIO controller:
+  # Enable arm functionality:
+  ros2 topic pub --once /agilex_piper_gpio_controller/commands \
+    control_msgs/msg/DynamicInterfaceGroupValues \
+    "{interface_groups: ['arm_admin'], interface_values: [{interface_names: ['enable_arm'], values: [1.0]}]}"
+
+  # Monitor pose feedback during Cartesian motion:
+  ros2 topic echo /agilex_piper_gpio_controller/gpio_states
+
+Observe the arm moving in Foxglove Studio.
+
+NOTE: Use 'use_mock_hardware:=true' for safe testing without physical hardware!
 """
 
 import os

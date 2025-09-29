@@ -19,10 +19,6 @@
 """
 Launch file for Agilex Piper Arm with teleop twist joint jogging control.
 
-This launch file combines:
-- Teleop twist controller for joint jogging via keyboard/gamepad input
-- Agilex Piper Arm joint position control launch file (as sub-launch)
-
 Pipeline: teleop controller → agilex_piper_joint_position_controller → hardware interface
 
 Topic flow:
@@ -30,6 +26,19 @@ Topic flow:
   and publishes directly to: /agilex_piper_joint_position_controller/commands (std_msgs/msg/Float64MultiArray)
 - Joint position controller executes position commands on Agilex Piper Arm hardware
 - Foxglove bridge provides web-based visualization
+
+Parameters:
+  can_interface (string, default='can2'):
+    CAN interface name for hardware communication (e.g., 'can0', 'can1', 'can2').
+    Only relevant when use_mock_hardware=false.
+
+  use_mock_hardware (bool, default='false'):
+    Enable mock hardware simulation for testing without physical robot.
+    Set to 'true' for safe testing and development.
+
+  include_gripper (bool, default='true'):
+    Include gripper controller and action adapter in the system.
+    When enabled, provides both action (/gripper_cmd) and topic (/gripper_command) interfaces.
 
 Usage:
   # For physical robot with CAN interface:
@@ -47,7 +56,7 @@ Usage:
   For optimal Foxglove visualization, import the configuration file:
   config/foxglove/arm_ros2_control.json (contains pre-configured panels and layouts)
 
-Test joint jogging with keyboard commands:
+Test joint jogging with twist commands:
   # Move joint1 (base rotation, using twist angular.z):
   ros2 topic pub --rate 10 /arm/joint/cmd_vel geometry_msgs/msg/Twist "{angular: {z: 0.2}}"
 
@@ -78,7 +87,7 @@ Test joint jogging with keyboard commands:
     angular: {x: 0.0, y: 0.0, z: 0.0}
   }"
 
-or publish similar topic from Foxglove Teleop panel
+or publish similar topics from Foxglove Teleop panel
 
 Joint names for Agilex Piper Arm:
   - joint1   (Base rotation)     → Twist angular.z
@@ -98,9 +107,27 @@ Twist to Joint Mapping (based on teleop_twist_controller implementation):
 
 Test gripper commands (when include_gripper=true):
   # Use standard gripper action interface (position = total opening width):
-  ros2 action send_goal /agilex_piper_gripper_action_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.02, max_effort: 10.0}}"
+  ros2 action send_goal /gripper_cmd \
+    control_msgs/action/ParallelGripperCommand "{command: {position: [0.02], effort: [10.0]}}"
 
-NOTE: Use 'use_mock_hardware:=true' for simulation or safe testing without physical hardware!
+  # Or use topic interface:
+  ros2 topic pub /gripper_command control_msgs/msg/GripperCommand "{position: 0.02, max_effort: 10.0}"
+
+Test extended arm features with GPIO controller:
+  # Enable arm functionality:
+  ros2 topic pub --once /agilex_piper_gpio_controller/commands \
+    control_msgs/msg/DynamicInterfaceGroupValues \
+    "{interface_groups: ['arm_admin'], interface_values: [{interface_names: ['enable_arm'], values: [1.0]}]}"
+
+  # Monitor current joint positions during movement:
+  ros2 topic echo /joint_states
+
+  # Monitor pose feedback during joint movement:
+  ros2 topic echo /agilex_piper_gpio_controller/gpio_states
+
+Observe the arm moving in Foxglove Studio.
+
+NOTE: Use 'use_mock_hardware:=true' for safe testing without physical hardware!
 """
 
 import os
