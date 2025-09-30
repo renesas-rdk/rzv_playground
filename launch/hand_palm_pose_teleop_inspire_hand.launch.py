@@ -216,17 +216,17 @@ def generate_launch_description() -> LaunchDescription:
             'camera_width': 640.0,
             'camera_height': 480.0,
             'target_frame': 'base_link',
-            'initial_pose_x': 0.30,
+            'initial_pose_x': 0.25,
             'initial_pose_y': 0.00,
             'initial_pose_z': 0.10,
             'initial_pose_roll': 3.14159,
-            'initial_pose_pitch': 0.7854,
+            'initial_pose_pitch': 0.0,
             'initial_pose_yaw': 3.14159,
             'max_pose_x': 0.50,
-            'max_pose_y': 0.30,
-            'max_pose_z': 0.30,
-            'min_pose_x': 0.20,
-            'min_pose_y': -0.10,
+            'max_pose_y': 0.20,
+            'max_pose_z': 0.25,
+            'min_pose_x': 0.10,
+            'min_pose_y': -0.20,
             'min_pose_z': 0.05,
             'max_gripper_position': 0.04,
             'min_gripper_position': 0.0,
@@ -293,7 +293,7 @@ def generate_launch_description() -> LaunchDescription:
             os.path.join(
                 piper_inspire_pkg_share,
                 'launch',
-                'piper_arm_inspire_hand.launch.py'
+                'piper_arm_inspire_hand_cartesian.launch.py'
             )
         ),
         launch_arguments={
