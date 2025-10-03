@@ -146,7 +146,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        1\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#82ff89"
     },
     "Publish!1kgr1u2": {
       "buttonText": "Return Home",
@@ -164,7 +165,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
     },
     "Publish!32nrqz9": {
       "buttonText": "Low Speed",
@@ -288,7 +290,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        1\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#82ff89"
     },
     "Publish!2cch1ar": {
       "buttonText": "Return Home",
@@ -306,7 +309,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
     },
     "Publish!3oo7ncg": {
       "buttonText": "Low Speed",
@@ -430,7 +434,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        1\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#82ff89"
     },
     "Publish!s5gb23": {
       "buttonText": "Return Home",
@@ -448,7 +453,8 @@
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
-      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
     },
     "Publish!1qvtzro": {
       "buttonText": "Low Speed",
