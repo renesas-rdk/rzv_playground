@@ -189,7 +189,7 @@ def generate_launch_description() -> LaunchDescription:
         remappings=[
             # Input topics
             ('pose/cmd_vel', '/arm/pose/cmd_vel'),
-            ('current_pose', '/agilex_piper_gpio_controller/target_pose'),
+            ('current_pose', '/agilex_piper_gpio_controller/current_pose'),
 
             # Output topics - goes to pose converter which feeds GPIO controller
             ('pose_command', '/agilex_piper_gpio_controller/target_pose'),
