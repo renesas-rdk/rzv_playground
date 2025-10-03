@@ -166,6 +166,24 @@
       "topicName": "/agilex_piper_gpio_controller/commands",
       "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
     },
+    "Publish!32nrqz9": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!iw1jzg": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
     "Teleop!1jgjbpb": {
       "topic": "/arm/pose/cmd_vel",
       "publishRate": 50,
@@ -290,6 +308,24 @@
       "topicName": "/agilex_piper_gpio_controller/commands",
       "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
     },
+    "Publish!3oo7ncg": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!3suo1jd": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
     "Teleop!332xg7j": {
       "topic": "/arm/pose/cmd_vel",
       "publishRate": 50,
@@ -410,6 +446,24 @@
       "buttonTooltip": "",
       "advancedView": false,
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!1qvtzro": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!mi7efr": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
       "foxglovePanelTitle": "",
       "topicName": "/agilex_piper_gpio_controller/commands",
       "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
@@ -781,6 +835,70 @@
       ],
       "foxglovePanelTitle": "Communication"
     },
+    "Indicator!berndb": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[4].values[1]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "(90, 100]",
+      "rules": [
+        {
+          "operator": "<=",
+          "rawValue": "10",
+          "color": "#68e24a",
+          "label": "(0, 10]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "20",
+          "color": "#70ce8c",
+          "label": "(10, 20]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "30",
+          "color": "#420083",
+          "label": "(20, 30]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "40",
+          "color": "#83fe6e",
+          "label": "(30, 40]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "50",
+          "color": "#9fc0f7",
+          "label": "(40, 50]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "60",
+          "color": "#29af0a",
+          "label": "(50, 60]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "70",
+          "color": "#c35f58",
+          "label": "(60, 70]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "80",
+          "color": "#aec388",
+          "label": "(70, 80]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "90",
+          "color": "#71d3c0",
+          "label": "(80, 90]"
+        }
+      ],
+      "foxglovePanelTitle": "Speed"
+    },
     "Indicator!e1etrt": {
       "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[7]",
       "style": "bulb",
@@ -849,8 +967,18 @@
               "first": "Publish!1qqi03f",
               "second": {
                 "first": "Publish!1kgr1u2",
-                "second": "Publish!214iijj",
-                "direction": "row"
+                "second": {
+                  "first": "Publish!214iijj",
+                  "second": {
+                    "first": "Publish!32nrqz9",
+                    "second": "Publish!iw1jzg",
+                    "direction": "row"
+                  },
+                  "direction": "row",
+                  "splitPercentage": 33.06077348066298
+                },
+                "direction": "row",
+                "splitPercentage": 25.355548660744
               },
               "direction": "row",
               "splitPercentage": 25.972994440031773
@@ -886,7 +1014,7 @@
               "splitPercentage": 25.979683570622363
             },
             "direction": "column",
-            "splitPercentage": 13.567073170731708
+            "splitPercentage": 13.24200913242009
           }
         },
         {
@@ -896,8 +1024,19 @@
               "first": "Publish!4iwxdxr",
               "second": {
                 "first": "Publish!2cch1ar",
-                "second": "Publish!ya85fz",
-                "direction": "row"
+                "second": {
+                  "first": "Publish!ya85fz",
+                  "second": {
+                    "first": "Publish!3oo7ncg",
+                    "second": "Publish!3suo1jd",
+                    "direction": "row",
+                    "splitPercentage": 50
+                  },
+                  "direction": "row",
+                  "splitPercentage": 33.04597701149424
+                },
+                "direction": "row",
+                "splitPercentage": 25.321888412017167
               },
               "direction": "row",
               "splitPercentage": 25.972994440031773
@@ -942,8 +1081,18 @@
               "first": "Publish!2iuh6z9",
               "second": {
                 "first": "Publish!s5gb23",
-                "second": "Publish!467f8vk",
-                "direction": "row"
+                "second": {
+                  "first": "Publish!467f8vk",
+                  "second": {
+                    "first": "Publish!1qvtzro",
+                    "second": "Publish!mi7efr",
+                    "direction": "row"
+                  },
+                  "direction": "row",
+                  "splitPercentage": 33.09352517985612
+                },
+                "direction": "row",
+                "splitPercentage": 25.26881720430107
               },
               "direction": "row",
               "splitPercentage": 26.131850675139003
@@ -1037,7 +1186,11 @@
                 "direction": "row"
               },
               "second": {
-                "first": "Indicator!2j0aft2",
+                "first": {
+                  "first": "Indicator!2j0aft2",
+                  "second": "Indicator!berndb",
+                  "direction": "row"
+                },
                 "second": "Indicator!e1etrt",
                 "direction": "column"
               },
