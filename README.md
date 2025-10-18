@@ -25,11 +25,12 @@ Complete vision-based teleoperation system with Agilex Piper Arm + Inspire RH56 
 #### `hand_palm_pose_teleop_piper_gripper.launch.py`
 Vision-based teleoperation with Agilex Piper Arm + built-in gripper.
 - Similar to Inspire hand version but for integrated gripper
+- Supports both hardware control and MuJoCo simulation companion mode
 
 ### Twist Teleoperation
 
 #### Agilex Piper Arm
-- `teleop_twist_agilex_piper_arm_cartesian.launch.py`: Cartesian space control
+- `teleop_twist_agilex_piper_arm_cartesian.launch.py`: Cartesian space control (supports MuJoCo companion mode)
 - `teleop_twist_agilex_piper_arm_joint.launch.py`: Joint space control
 - `teleop_twist_agilex_piper_arm_native_cartesian.launch.py`: Hardware-native cartesian control
 
@@ -47,8 +48,16 @@ ros2 launch rzv_playground teleop_twist_agilex_piper_arm_cartesian.launch.py use
 # For physical robot
 ros2 launch rzv_playground teleop_twist_agilex_piper_arm_cartesian.launch.py
 
+# For MuJoCo simulation companion (when MuJoCo runs on PC host)
+ros2 launch rzv_playground teleop_twist_agilex_piper_arm_cartesian.launch.py \
+  bringup_launch_file:=agilex_piper_mujoco_cartesian_control.launch.py
+
 # Vision-based control
 ros2 launch rzv_playground hand_palm_pose_teleop_inspire_hand.launch.py use_mock_hardware:=true
+
+# Vision-based control with MuJoCo
+ros2 launch rzv_playground hand_palm_pose_teleop_piper_gripper.launch.py \
+  bringup_launch_file:=agilex_piper_mujoco_cartesian_control.launch.py
 ```
 
 ### Manual Control
@@ -93,6 +102,7 @@ All launch files include Foxglove Bridge for real-time visualization:
 - CAN interface (default: can2)
 - Support for mock hardware testing
 - Optional gripper integration
+- MuJoCo simulation companion mode (use `bringup_launch_file:=agilex_piper_mujoco_cartesian_control.launch.py`)
 
 ### SO ARM101
 - Serial interface (default: /dev/ttyACM0)

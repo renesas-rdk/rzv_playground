@@ -31,15 +31,22 @@ Topic flow:
 Parameters:
   can_interface (string, default='can2'):
     CAN interface name for hardware communication (e.g., 'can0', 'can1', 'can2').
-    Only relevant when use_mock_hardware=false.
+    Only relevant when use_mock_hardware=false and using cartesian motion control.
 
   use_mock_hardware (bool, default='false'):
     Enable mock hardware simulation for testing without physical robot.
     Set to 'true' for safe testing and development.
+    Only relevant when using cartesian motion control.
 
   include_gripper (bool, default='true'):
     Include gripper controller and action adapter in the system.
     When enabled, provides both action (/gripper_cmd) and topic (/gripper_command) interfaces.
+    Note: Only applies to 'agilex_piper_cartesian_motion_control.launch.py'.
+
+  bringup_launch_file (string, default='agilex_piper_cartesian_motion_control.launch.py'):
+    Bringup launch file to use for arm control. Options:
+    - 'agilex_piper_cartesian_motion_control.launch.py': Full arm control with hardware/mock hardware
+    - 'agilex_piper_mujoco_cartesian_control.launch.py': Companion nodes for MuJoCo simulation (always includes gripper)
 
 Usage:
   # For physical robot with CAN interface:
@@ -51,6 +58,10 @@ Usage:
 
   # For SIMULATION/TESTING without physical robot (RECOMMENDED for testing):
   ros2 launch rzv_playground teleop_twist_agilex_piper_arm_cartesian.launch.py use_mock_hardware:=true
+
+  # For MuJoCo simulation companion nodes (when MuJoCo runs on PC host):
+  ros2 launch rzv_playground teleop_twist_agilex_piper_arm_cartesian.launch.py \
+    bringup_launch_file:=agilex_piper_mujoco_cartesian_control.launch.py
 
   Then connect Foxglove Studio to ws://<foxglove_bridge_ip>:8765
 
@@ -126,7 +137,7 @@ NOTE: Use 'use_mock_hardware:=true' for safe testing without physical hardware!
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -154,32 +165,58 @@ def generate_launch_description() -> LaunchDescription:
         description='Include gripper controller and interfaces (true/false)'
     )
 
+    bringup_launch_file_arg = DeclareLaunchArgument(
+        'bringup_launch_file',
+        default_value='agilex_piper_cartesian_motion_control.launch.py',
+        description='Bringup launch file to use (agilex_piper_cartesian_motion_control.launch.py or agilex_piper_mujoco_cartesian_control.launch.py)'
+    )
+
     # Get launch configurations
     can_interface = LaunchConfiguration('can_interface')
     use_mock_hardware = LaunchConfiguration('use_mock_hardware')
     include_gripper = LaunchConfiguration('include_gripper')
+    bringup_launch_file = LaunchConfiguration('bringup_launch_file')
 
     # Get package directories
     agilex_piper_pkg_share = get_package_share_directory('agilex_piper_arm_bringup')
 
-    # 1. Include Agilex Piper Arm cartesian motion control launch file
+    def create_bringup_launch(context, *args, **kwargs):
+        """Create the appropriate bringup launch based on the selected launch file."""
+        bringup_launch_file_value = bringup_launch_file.perform(context)
+        agilex_piper_pkg_share = get_package_share_directory('agilex_piper_arm_bringup')
+
+        # Determine launch arguments based on the selected launch file
+        if bringup_launch_file_value == 'agilex_piper_mujoco_cartesian_control.launch.py':
+            # For MuJoCo launch, only pass max_gripper_width (no include_gripper parameter)
+            launch_args = {}
+        else:
+            # For regular cartesian motion control launch
+            launch_args = {
+                'can_interface': can_interface,
+                'use_mock_hardware': use_mock_hardware,
+                'include_gripper': include_gripper,
+            }
+
+        return [IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(
+                    agilex_piper_pkg_share,
+                    'launch',
+                    bringup_launch_file_value
+                )
+            ),
+            launch_arguments=launch_args.items()
+        )]
+
+    # 1. Include Agilex Piper Arm control stack (dynamically selected)
     # This provides the complete robot control stack including:
-    # - ros2_control_node with hardware interface
+    # - ros2_control_node with hardware interface (or MuJoCo companion nodes)
     # - robot_state_publisher for URDF/TF
     # - joint_state_broadcaster
     # - agilex_piper_cartesian_motion_controller
     # - agilex_piper_gripper_action_controller (optional)
     # - foxglove_bridge for visualization
-    agilex_piper_control_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(agilex_piper_pkg_share, 'launch', 'agilex_piper_cartesian_motion_control.launch.py')
-        ),
-        launch_arguments={
-            'can_interface': can_interface,
-            'use_mock_hardware': use_mock_hardware,
-            'include_gripper': include_gripper,
-        }.items()
-    )
+    agilex_piper_control_launch = OpaqueFunction(function=create_bringup_launch)
 
     # 2. Teleop twist controller node for cartesian pose control
     # SUBSCRIBES: /arm/pose/cmd_vel (geometry_msgs/msg/Twist for cartesian velocity commands)
@@ -211,6 +248,7 @@ def generate_launch_description() -> LaunchDescription:
         can_interface_arg,
         use_mock_hardware_arg,
         include_gripper_arg,
+        bringup_launch_file_arg,
 
         # Launch components
         agilex_piper_control_launch,  # Complete Agilex Piper Arm control stack
