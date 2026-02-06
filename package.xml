@@ -17,6 +17,7 @@
   <!-- Vision and camera dependencies -->
   <exec_depend>v4l2_camera</exec_depend>
   <exec_depend>image_publisher</exec_depend>
+  <exec_depend>realsense2_camera</exec_depend>
 
   <!-- Visualization and teleoperation dependencies -->
   <exec_depend>foxglove_keypoint_publisher</exec_depend>
@@ -28,9 +29,14 @@
   <exec_depend>piper_arm_inspire_hand_bringup</exec_depend>
   <exec_depend>piper_arm_ruiyan_hand_bringup</exec_depend>
   <exec_depend>so_arm101_bringup</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
 
   <!-- Launch system dependencies -->
   <exec_depend>launch_ros</exec_depend>
+
+  <!-- Util packages -->
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>charuco_detector</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
