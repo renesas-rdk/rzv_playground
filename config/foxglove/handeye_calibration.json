@@ -41,13 +41,12 @@
         "poseEstimateThetaDeviation": 0.26179939
       },
       "imageMode": {
-        "imageTopic": "/camera/camera/color/image_raw",
+        "imageTopic": "/camera/camera/color/image_raw_charuco_detection",
         "annotations": {
           "/landmarks_visualization": {
             "visible": true
           }
-        },
-        "calibrationTopic": "/camera/camera/color/camera_info"
+        }
       }
     },
     "3D!23gs6fg": {
@@ -261,7 +260,7 @@
       "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
     },
     "Publish!5hlbq7": {
-      "buttonText": "Move_to_object",
+      "buttonText": "Go to marker position",
       "buttonTooltip": "",
       "advancedView": false,
       "value": "{\n  \"data\": \"move_to_marker\"\n}",
@@ -270,7 +269,7 @@
       "datatype": "std_msgs/msg/String"
     },
     "Publish!45w3evt": {
-      "buttonText": "home2",
+      "buttonText": "Go to Start verify position",
       "buttonTooltip": "",
       "advancedView": false,
       "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.14711785258948457,\n      \"y\": 0,\n      \"z\": 0.24537829101880496\n \n    },\n    \"orientation\": {\n      \"x\": 0.692548361047117\n ,\n      \"y\": -0.6778983090970435,\n      \"z\": 0.16011998635854477,\n      \"w\": -0.18759594905770421\n\n    }\n  }\n}",
@@ -646,7 +645,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J1-Base",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Gauge!djpmv0": {
       "path": "/joint_states.position[3:3]",
@@ -660,7 +660,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J4-Wrist1",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Gauge!2maa8kk": {
       "path": "/joint_states.position[1:1]",
@@ -674,7 +675,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J2-Shoulder",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Gauge!wainy0": {
       "path": "/joint_states.position[4:4]",
@@ -688,7 +690,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J5-Wrist2",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Gauge!1pyoqlq": {
       "path": "/joint_states.position[2:2]",
@@ -702,7 +705,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J3-Elbow",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Gauge!n0vu6s": {
       "path": "/joint_states.position[5:5]",
@@ -716,7 +720,8 @@
       ],
       "reverse": false,
       "foxglovePanelTitle": "J6-Wrist3",
-      "reverseDirection": false
+      "reverseDirection": false,
+      "style": "dial"
     },
     "Indicator!2fqxmnd": {
       "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[0].values[0]",
