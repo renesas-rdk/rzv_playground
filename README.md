@@ -11,6 +11,7 @@ This package provides comprehensive launch files for various robotic systems, fe
 - **Multi-robot support**: Agilex Piper Arm, SO ARM101, and various hand configurations
 - **Visualization**: Foxglove Studio integration for real-time monitoring
 - **Safety features**: Mock hardware mode for testing without physical robots
+- **Eye to/in hand calibration**: Hand-eye calibration setup with RealSense camera
 
 ## Launch Files
 
@@ -37,6 +38,10 @@ Vision-based teleoperation with Agilex Piper Arm + built-in gripper.
 #### SO ARM101
 - `teleop_twist_so_arm101_cartesian.launch.py`: Cartesian space control
 - `teleop_twist_so_arm101_joint.launch.py`: Joint space control
+
+### Hand Eye Calibration
+
+- `handeye_calibration_agilex_piper_arm_realsense.launch.py`: Hand-eye calibration setup using RealSense camera and Agilex Piper Arm.
 
 ## Usage Examples
 
@@ -71,6 +76,10 @@ ros2 topic pub --rate 10 /arm/joint/cmd_vel geometry_msgs/msg/Twist "{angular: {
 # Gripper control
 ros2 action send_goal /gripper_cmd control_msgs/action/ParallelGripperCommand "{command: {position: [0.05], effort: [10.0]}}"
 ```
+
+### Hand Eye Calibration
+
+For more details on hand-eye calibration setup, refer to the <TODO: link to hand-eye calibration documentation>.
 
 ## Dependencies
 

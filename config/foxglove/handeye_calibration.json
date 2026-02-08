@@ -1,0 +1,1262 @@
+{
+  "configById": {
+    "Image!3qxe22x": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {
+        "imageTopic": "/camera/camera/color/image_raw_charuco_detection",
+        "annotations": {
+          "/landmarks_visualization": {
+            "visible": true
+          }
+        }
+      }
+    },
+    "3D!23gs6fg": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 2.441730974734258,
+        "phi": 71.15757495582909,
+        "thetaOffset": -153.57526883416872,
+        "targetOffset": [
+          0.07684896826055174,
+          -0.61204700902339,
+          5.0114600685284824e-17
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "visible": true
+        }
+      },
+      "transforms": {
+        "frame:camera_base_link": {
+          "visible": false
+        },
+        "frame:base_camera_link": {
+          "visible": false
+        },
+        "frame:link6": {
+          "visible": true
+        },
+        "frame:world": {
+          "visible": false
+        },
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:link1": {
+          "visible": false
+        },
+        "frame:link2": {
+          "visible": false
+        },
+        "frame:link3": {
+          "visible": false
+        },
+        "frame:link4": {
+          "visible": false
+        },
+        "frame:link5": {
+          "visible": false
+        },
+        "frame:camera_bottom_screw_frame": {
+          "visible": false
+        },
+        "frame:camera_link": {
+          "visible": false
+        },
+        "frame:camera_color_frame": {
+          "visible": false
+        },
+        "frame:camera_color_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_depth_frame": {
+          "visible": false
+        },
+        "frame:camera_depth_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_infra1_frame": {
+          "visible": false
+        },
+        "frame:camera_infra1_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_infra2_frame": {
+          "visible": false
+        },
+        "frame:camera_infra2_optical_frame": {
+          "visible": false
+        },
+        "frame:camera_usb_plug_link": {
+          "visible": false
+        },
+        "frame:charuco_marker_frame": {
+          "visible": true
+        },
+        "frame:tool0": {
+          "visible": false
+        },
+        "frame:flange": {
+          "visible": false
+        },
+        "frame:tool_base": {
+          "visible": false
+        },
+        "frame:tcp": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/robot_description": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "ff7aae15-fb59-4093-968f-54a799e5cfea",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "7986305c-8e9c-4fc0-9643-597c609dace9": {
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "showAxis": false,
+          "axisScale": 1,
+          "showOutlines": true,
+          "opacity": 1,
+          "visible": true,
+          "frameLocked": true,
+          "instanceId": "7986305c-8e9c-4fc0-9643-597c609dace9",
+          "label": "URDF",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "topic",
+          "url": "",
+          "filePath": "",
+          "parameter": "",
+          "topic": "/robot_description",
+          "framePrefix": "",
+          "order": 1
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "foxglovePanelTitle": "Robotic Arm URDF"
+    },
+    "Publish!1kgr1u2": {
+      "buttonText": "Return Home",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_target_pose\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"x\", \"y\", \"z\", \"rx\", \"ry\", \"rz\"\n      ],\n      \"values\": [\n        0.06, 0.0, 0.22, 0.0, 1.486, 0.0\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!214iijj": {
+      "buttonText": "Disable Arm",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
+    },
+    "Publish!32nrqz9": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!iw1jzg": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!5hlbq7": {
+      "buttonText": "Go to marker position",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"data\": \"move_to_marker\"\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/handeye_verifier/button_trigger",
+      "datatype": "std_msgs/msg/String"
+    },
+    "Publish!45w3evt": {
+      "buttonText": "Go to Start verify position",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.14711785258948457,\n      \"y\": 0,\n      \"z\": 0.24537829101880496\n \n    },\n    \"orientation\": {\n      \"x\": 0.692548361047117\n ,\n      \"y\": -0.6778983090970435,\n      \"z\": 0.16011998635854477,\n      \"w\": -0.18759594905770421\n\n    }\n  }\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/target_pose",
+      "datatype": "geometry_msgs/msg/PoseStamped"
+    },
+    "RawMessages!2f6iq0d": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_gpio_controller/target_pose.pose",
+      "fontSize": 12
+    },
+    "RawMessages!2od0yrc": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_gpio_controller/current_pose.pose",
+      "fontSize": 12
+    },
+    "Publish!4iwxdxr": {
+      "buttonText": "Enable Arm",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        1\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#82ff89"
+    },
+    "Publish!2cch1ar": {
+      "buttonText": "Return Home",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.06,\n      \"y\": 0,\n      \"z\": 0.22\n    },\n    \"orientation\": {\n      \"x\": 0,\n      \"y\": 0.68,\n      \"z\": 0,\n      \"w\": 0.74\n    }\n  }\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_cartesian_motion_controller/target_frame",
+      "datatype": "geometry_msgs/msg/PoseStamped"
+    },
+    "Publish!ya85fz": {
+      "buttonText": "Disable Arm",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
+    },
+    "Publish!3oo7ncg": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!3suo1jd": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Teleop!332xg7j": {
+      "topic": "/arm/pose/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-x",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-x",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "X & RX"
+    },
+    "Teleop!6zmujw": {
+      "topic": "/arm/pose/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-y",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-y",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-y",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-y",
+        "value": -1
+      },
+      "foxglovePanelTitle": "Y & RY"
+    },
+    "Teleop!1ftq56i": {
+      "topic": "/arm/pose/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-z",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-z",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-z",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-z",
+        "value": -1
+      },
+      "foxglovePanelTitle": "Z & RZ"
+    },
+    "Publish!262v2py": {
+      "buttonText": "Set EE Pose",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"base_link\"\n  },\n  \"pose\": {\n    \"position\": {\n      \"x\": 0.2,\n      \"y\": 0,\n      \"z\": 0.2\n    },\n    \"orientation\": {\n      \"x\": 0,\n      \"y\": 1,\n      \"z\": 0,\n      \"w\": 0\n    }\n  }\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_cartesian_motion_controller/target_frame",
+      "datatype": "geometry_msgs/msg/PoseStamped"
+    },
+    "Publish!2olaiog": {
+      "buttonText": "Set Gripper",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"position\": 0.03,\n  \"max_effort\": 0\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/gripper_command",
+      "datatype": "control_msgs/msg/GripperCommand"
+    },
+    "RawMessages!pmgwz": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_cartesian_motion_controller/target_frame.pose",
+      "fontSize": 12
+    },
+    "RawMessages!1lymzc5": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_cartesian_motion_controller/current_pose.pose",
+      "fontSize": 12
+    },
+    "Publish!2iuh6z9": {
+      "buttonText": "Enable Arm",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        1\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#82ff89"
+    },
+    "Publish!s5gb23": {
+      "buttonText": "Return Home",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    0, 0, 0, 0, 0, 0\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_joint_position_controller/commands",
+      "datatype": "std_msgs/msg/Float64MultiArray"
+    },
+    "Publish!467f8vk": {
+      "buttonText": "Disable Arm",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_admin\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"enable_arm\"\n      ],\n      \"values\": [\n        0\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues",
+      "buttonColor": "#d35446"
+    },
+    "Publish!1qvtzro": {
+      "buttonText": "Low Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        10\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Publish!mi7efr": {
+      "buttonText": "High Speed",
+      "buttonTooltip": "",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"interface_groups\": [\n    \"arm_motion_mode\"\n  ],\n  \"interface_values\": [\n    {\n      \"interface_names\": [\n        \"speed\"\n      ],\n      \"values\": [\n        100\n      ]\n    }\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_gpio_controller/commands",
+      "datatype": "control_msgs/msg/DynamicInterfaceGroupValues"
+    },
+    "Teleop!3wmdkht": {
+      "topic": "/arm/joint/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-z",
+        "value": 1
+      },
+      "downButton": {
+        "field": "linear-z",
+        "value": -1
+      },
+      "leftButton": {
+        "field": "angular-z",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-z",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J1 & J2"
+    },
+    "Teleop!42ojkla": {
+      "topic": "/arm/joint/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "linear-y",
+        "value": -1
+      },
+      "downButton": {
+        "field": "linear-y",
+        "value": 1
+      },
+      "leftButton": {
+        "field": "linear-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "linear-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J3 & J4"
+    },
+    "Teleop!3hjnu5m": {
+      "topic": "/arm/joint/cmd_vel",
+      "publishRate": 50,
+      "upButton": {
+        "field": "angular-y",
+        "value": -1
+      },
+      "downButton": {
+        "field": "angular-y",
+        "value": 1
+      },
+      "leftButton": {
+        "field": "angular-x",
+        "value": 1
+      },
+      "rightButton": {
+        "field": "angular-x",
+        "value": -1
+      },
+      "foxglovePanelTitle": "J5 & J6"
+    },
+    "Publish!2msuylt": {
+      "buttonText": "Set Arm Joints",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"layout\": {\n    \"dim\": [\n      {\n        \"label\": \"\",\n        \"size\": 0,\n        \"stride\": 0\n      }\n    ],\n    \"data_offset\": 0\n  },\n  \"data\": [\n    0, 0, 0, 0, 0, 0\n  ]\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/agilex_piper_joint_position_controller/commands",
+      "datatype": "std_msgs/msg/Float64MultiArray"
+    },
+    "Publish!3kahouv": {
+      "buttonText": "Set Gripper",
+      "buttonTooltip": "",
+      "advancedView": true,
+      "value": "{\n  \"position\": 0.03,\n  \"max_effort\": 0\n}",
+      "foxglovePanelTitle": "",
+      "topicName": "/gripper_command",
+      "datatype": "control_msgs/msg/GripperCommand"
+    },
+    "RawMessages!1ccts60": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_joint_position_controller/commands",
+      "fontSize": 12,
+      "expansion": {
+        "layout": "e",
+        "dim~layout": "c",
+        "0~dim~layout": "e",
+        "data": "e"
+      }
+    },
+    "Plot!8g0apu": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[0:0]",
+          "enabled": true,
+          "color": "#4e98e2",
+          "label": "J1"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[1:1]",
+          "enabled": true,
+          "color": "#f5774d",
+          "label": "J2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[2:2]",
+          "enabled": true,
+          "color": "#f7df71",
+          "label": "J3"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[3:3]",
+          "enabled": true,
+          "color": "#5cd6a9",
+          "label": "J4"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[4:4]",
+          "enabled": true,
+          "color": "#61cbff",
+          "label": "J5"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.position[5:5]",
+          "enabled": true,
+          "color": "#a395e2",
+          "label": "J6"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
+    "Gauge!avp7a9": {
+      "path": "/joint_states.position[0:0]",
+      "minValue": -2.618,
+      "maxValue": 2.618,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J1-Base",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Gauge!djpmv0": {
+      "path": "/joint_states.position[3:3]",
+      "minValue": -1.745,
+      "maxValue": 1.745,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J4-Wrist1",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Gauge!2maa8kk": {
+      "path": "/joint_states.position[1:1]",
+      "minValue": 0,
+      "maxValue": 3.14,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J2-Shoulder",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Gauge!wainy0": {
+      "path": "/joint_states.position[4:4]",
+      "minValue": -1.22,
+      "maxValue": 1.22,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J5-Wrist2",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Gauge!1pyoqlq": {
+      "path": "/joint_states.position[2:2]",
+      "minValue": -2.967,
+      "maxValue": 0,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J3-Elbow",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Gauge!n0vu6s": {
+      "path": "/joint_states.position[5:5]",
+      "minValue": -2.0944,
+      "maxValue": 2.0944,
+      "colorMap": "turbo",
+      "colorMode": "colormap",
+      "gradient": [
+        "#0000ff",
+        "#ff00ff"
+      ],
+      "reverse": false,
+      "foxglovePanelTitle": "J6-Wrist3",
+      "reverseDirection": false,
+      "style": "dial"
+    },
+    "Indicator!2fqxmnd": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[0].values[0]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#da1919",
+          "label": "Disabled"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#68e24a",
+          "label": "Enabled"
+        }
+      ],
+      "foxglovePanelTitle": "Arm Enabled"
+    },
+    "Indicator!3el82p2": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[0]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#da1919",
+          "label": "Standby"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#68e24a",
+          "label": "CAN Instruction"
+        },
+        {
+          "operator": "=",
+          "rawValue": "2",
+          "color": "#4403fa",
+          "label": "Teaching"
+        }
+      ],
+      "foxglovePanelTitle": "Control Mode"
+    },
+    "Indicator!3bzi3fu": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[2]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Cartesian Mode"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#d9d118",
+          "label": "Joint Mode"
+        }
+      ],
+      "foxglovePanelTitle": "Motion Mode"
+    },
+    "Indicator!rmiklu": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[1]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "Others",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#da1919",
+          "label": "Emergency Stop"
+        },
+        {
+          "operator": "=",
+          "rawValue": "4",
+          "color": "#4403fa",
+          "label": "Target Angle Limit"
+        },
+        {
+          "operator": "=",
+          "rawValue": "5",
+          "color": "#539cb5",
+          "label": "Joint Comm Exeption"
+        },
+        {
+          "operator": "=",
+          "rawValue": "7",
+          "color": "#47ddd1",
+          "label": "Collision"
+        },
+        {
+          "operator": "=",
+          "rawValue": "9",
+          "color": "#da1919",
+          "label": "Joint Abnormal"
+        }
+      ],
+      "foxglovePanelTitle": "Arm Status"
+    },
+    "Indicator!2j0aft2": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[6]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "Comm Error",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        }
+      ],
+      "foxglovePanelTitle": "Communication"
+    },
+    "Indicator!berndb": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[4].values[1]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "(90, 100]",
+      "rules": [
+        {
+          "operator": "<=",
+          "rawValue": "10",
+          "color": "#68e24a",
+          "label": "(0, 10]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "20",
+          "color": "#70ce8c",
+          "label": "(10, 20]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "30",
+          "color": "#420083",
+          "label": "(20, 30]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "40",
+          "color": "#83fe6e",
+          "label": "(30, 40]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "50",
+          "color": "#9fc0f7",
+          "label": "(40, 50]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "60",
+          "color": "#29af0a",
+          "label": "(50, 60]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "70",
+          "color": "#c35f58",
+          "label": "(60, 70]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "80",
+          "color": "#aec388",
+          "label": "(70, 80]"
+        },
+        {
+          "operator": "<=",
+          "rawValue": "90",
+          "color": "#71d3c0",
+          "label": "(80, 90]"
+        }
+      ],
+      "foxglovePanelTitle": "Speed"
+    },
+    "Indicator!e1etrt": {
+      "path": "/agilex_piper_gpio_controller/gpio_states.interface_values[3].values[7]",
+      "style": "bulb",
+      "fontSize": 18,
+      "fallbackColor": "#da1919",
+      "fallbackLabel": "Joint Angle Limit Exceeded",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#68e24a",
+          "label": "Normal"
+        }
+      ],
+      "foxglovePanelTitle": "Joint Angle Limit"
+    },
+    "RawMessages!4be2c5a": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/agilex_piper_gpio_controller/gpio_states.interface_values[1]",
+      "fontSize": 12
+    },
+    "RawMessages!3bw5x7n": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/joint_states",
+      "fontSize": 12,
+      "expansion": {
+        "header": "c",
+        "stamp~header": "e",
+        "name": "e",
+        "position": "e",
+        "velocity": "e",
+        "effort": "e"
+      }
+    },
+    "Tab!dprh45": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Camera",
+          "layout": "Image!3qxe22x"
+        }
+      ]
+    },
+    "Tab!1fif897": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "3D",
+          "layout": "3D!23gs6fg"
+        }
+      ]
+    },
+    "Tab!3vq2umx": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Native Cartesian",
+          "layout": {
+            "first": {
+              "first": "Publish!1kgr1u2",
+              "second": {
+                "first": "Publish!214iijj",
+                "second": {
+                  "first": "Publish!32nrqz9",
+                  "second": "Publish!iw1jzg",
+                  "direction": "row"
+                },
+                "direction": "row",
+                "splitPercentage": 33.06077348066298
+              },
+              "direction": "row",
+              "splitPercentage": 45.893544404908866
+            },
+            "second": {
+              "first": {
+                "first": "Publish!5hlbq7",
+                "second": "Publish!45w3evt",
+                "direction": "row",
+                "splitPercentage": 48.33625218914186
+              },
+              "second": {
+                "first": "RawMessages!2f6iq0d",
+                "second": "RawMessages!2od0yrc",
+                "direction": "column",
+                "splitPercentage": 49.98805430058601
+              },
+              "direction": "row",
+              "splitPercentage": 62.60535873363941
+            },
+            "direction": "column",
+            "splitPercentage": 58.012257934566804
+          }
+        },
+        {
+          "title": "Cartisian Ctrl",
+          "layout": {
+            "first": {
+              "first": "Publish!4iwxdxr",
+              "second": {
+                "first": "Publish!2cch1ar",
+                "second": {
+                  "first": "Publish!ya85fz",
+                  "second": {
+                    "first": "Publish!3oo7ncg",
+                    "second": "Publish!3suo1jd",
+                    "direction": "row",
+                    "splitPercentage": 50
+                  },
+                  "direction": "row",
+                  "splitPercentage": 33.04597701149424
+                },
+                "direction": "row",
+                "splitPercentage": 25.321888412017167
+              },
+              "direction": "row",
+              "splitPercentage": 25.972994440031773
+            },
+            "second": {
+              "first": {
+                "first": "Teleop!332xg7j",
+                "second": {
+                  "first": "Teleop!6zmujw",
+                  "second": "Teleop!1ftq56i",
+                  "direction": "column",
+                  "splitPercentage": 49.21874999999999
+                },
+                "direction": "column",
+                "splitPercentage": 33.333333333333336
+              },
+              "second": {
+                "first": {
+                  "first": "Publish!262v2py",
+                  "second": "Publish!2olaiog",
+                  "direction": "column",
+                  "splitPercentage": 66.14035087719299
+                },
+                "second": {
+                  "first": "RawMessages!pmgwz",
+                  "second": "RawMessages!1lymzc5",
+                  "direction": "column"
+                },
+                "direction": "row"
+              },
+              "direction": "row",
+              "splitPercentage": 25.979683570622363
+            },
+            "direction": "column",
+            "splitPercentage": 13.24200913242009
+          }
+        },
+        {
+          "title": "Joints Ctrl",
+          "layout": {
+            "first": {
+              "first": "Publish!2iuh6z9",
+              "second": {
+                "first": "Publish!s5gb23",
+                "second": {
+                  "first": "Publish!467f8vk",
+                  "second": {
+                    "first": "Publish!1qvtzro",
+                    "second": "Publish!mi7efr",
+                    "direction": "row"
+                  },
+                  "direction": "row",
+                  "splitPercentage": 33.09352517985612
+                },
+                "direction": "row",
+                "splitPercentage": 25.26881720430107
+              },
+              "direction": "row",
+              "splitPercentage": 26.131850675139003
+            },
+            "second": {
+              "first": {
+                "first": "Teleop!3wmdkht",
+                "second": {
+                  "first": "Teleop!42ojkla",
+                  "second": "Teleop!3hjnu5m",
+                  "direction": "column",
+                  "splitPercentage": 49.18558451489747
+                },
+                "direction": "column",
+                "splitPercentage": 32.982456140350884
+              },
+              "second": {
+                "first": {
+                  "first": "Publish!2msuylt",
+                  "second": "Publish!3kahouv",
+                  "direction": "column",
+                  "splitPercentage": 66.14035087719299
+                },
+                "second": "RawMessages!1ccts60",
+                "direction": "row"
+              },
+              "direction": "row",
+              "splitPercentage": 26.106413734381494
+            },
+            "direction": "column",
+            "splitPercentage": 13.24200913242009
+          }
+        }
+      ]
+    },
+    "Tab!rigo45": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Joint Graph",
+          "layout": "Plot!8g0apu"
+        }
+      ]
+    },
+    "Tab!2vc8z7u": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Joint Gauge",
+          "layout": {
+            "first": {
+              "first": "Gauge!avp7a9",
+              "second": "Gauge!djpmv0",
+              "direction": "column"
+            },
+            "second": {
+              "first": {
+                "first": "Gauge!2maa8kk",
+                "second": "Gauge!wainy0",
+                "direction": "column"
+              },
+              "second": {
+                "first": "Gauge!1pyoqlq",
+                "second": "Gauge!n0vu6s",
+                "direction": "column"
+              },
+              "direction": "row",
+              "splitPercentage": 50.5859375
+            },
+            "direction": "row",
+            "splitPercentage": 34.77707006369427
+          }
+        }
+      ]
+    },
+    "Tab!4f6sh64": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Real Arm Status",
+          "layout": {
+            "first": {
+              "first": "Indicator!2fqxmnd",
+              "second": "Indicator!3el82p2",
+              "direction": "row"
+            },
+            "second": {
+              "first": {
+                "first": "Indicator!3bzi3fu",
+                "second": "Indicator!rmiklu",
+                "direction": "row"
+              },
+              "second": {
+                "first": {
+                  "first": "Indicator!2j0aft2",
+                  "second": "Indicator!berndb",
+                  "direction": "row"
+                },
+                "second": "Indicator!e1etrt",
+                "direction": "column"
+              },
+              "direction": "column",
+              "splitPercentage": 34.35260355412447
+            },
+            "direction": "column",
+            "splitPercentage": 23.885714285714286
+          }
+        }
+      ]
+    },
+    "Tab!3dtwgmb": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Status",
+          "layout": {
+            "first": "RawMessages!4be2c5a",
+            "second": "RawMessages!3bw5x7n",
+            "direction": "row"
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {
+    "globalVariable": 1,
+    "gripper_distance": 2
+  },
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": {
+      "first": {
+        "first": "Tab!dprh45",
+        "second": "Tab!1fif897",
+        "direction": "row",
+        "splitPercentage": 47.174415949324356
+      },
+      "second": "Tab!3vq2umx",
+      "direction": "column",
+      "splitPercentage": 49.111111111111114
+    },
+    "second": {
+      "first": {
+        "first": "Tab!rigo45",
+        "second": {
+          "first": "Tab!2vc8z7u",
+          "second": "Tab!4f6sh64",
+          "direction": "row",
+          "splitPercentage": 49.690538218161834
+        },
+        "direction": "column",
+        "splitPercentage": 44.99089253187615
+      },
+      "second": "Tab!3dtwgmb",
+      "direction": "column",
+      "splitPercentage": 49.14798206278027
+    },
+    "direction": "row",
+    "splitPercentage": 58.35129310344828
+  }
+}
