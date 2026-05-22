@@ -18,6 +18,7 @@
   <exec_depend>v4l2_camera</exec_depend>
   <exec_depend>image_publisher</exec_depend>
   <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>realsense2_description</exec_depend>
 
   <!-- Visualization and teleoperation dependencies -->
   <exec_depend>foxglove_keypoint_publisher</exec_depend>
@@ -29,6 +30,8 @@
   <exec_depend>piper_arm_inspire_hand_bringup</exec_depend>
   <exec_depend>piper_arm_ruiyan_hand_bringup</exec_depend>
   <exec_depend>so_arm101_bringup</exec_depend>
+  <exec_depend>agilex_piper_utils</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
 
   <!-- Launch system dependencies -->
