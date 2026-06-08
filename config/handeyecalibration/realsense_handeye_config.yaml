@@ -1,47 +1,35 @@
 # Enable synchronization between multiple streams (e.g., depth + color)
-enable_sync: false
+enable_sync: true
 
 # Enable depth-to-color alignment (depth image pixels align with the color image)
-align_depth:
-  enable: false
+align_depth.enable: false
 
 # Perform an initial hardware reset when starting the camera node
 initial_reset: true
 
-depth_module:
-  # Depth stream resolution and frame rate: width x height x fps
-  depth_profile: 640x480x15
-  infra_profile: 640x480x15
-  color_profile: 640x480x15
-  # Laser emitter power level (range depends on camera model)
-  laser_power: 360.0
+# Depth stream resolution and frame rate: width x height x fps
+depth_module.depth_profile: 640x480x6
 
-rgb_camera:
-  # Color stream resolution and frame rate: width x height x fps
-  color_profile: 640x480x15
-  color_format: RGB8
-pointcloud__neon_:
-  # Enable NEON (ARM SIMD) optimized point cloud processing
-  enable: false
+# Disable infrared streams to save bandwidth
+enable_infra1: false
+enable_infra2: false
 
-  # Output point cloud in ordered (2D grid) format
-  # true  -> Keep pixel-to-point mapping (width × height)
-  # false -> Unordered, removing invalid points to reduce data size
-  ordered_pc: false
+# Format: YUYV to save bandwidth
+# Resolution: 1920x1080 @ 6fps to reduce bandwidth
+rgb_camera.color_profile: 1920x1080x6
+rgb_camera.color_format: YUYV
+rgb_camera.enable_auto_exposure: false
 
-  # Allow points without texture (color) to remain in the point cloud
-  # true  -> Keep all valid depth points, even without color
-  # false -> Remove points without texture mapping
-  allow_no_texture_points: false
+# Output point cloud in ordered (2D grid) format
+# true  -> Keep pixel-to-point mapping (width × height)
+# false -> Unordered, removing invalid points to reduce data size
 
-# Enable specific filters (comma-separated if multiple)
-filters: colorizer
-
-colorizer:
-  # Preset for colorizer filter (affects contrast/brightness of depth coloring)
-  visual_preset: 2
-  # Color scheme for depth visualization (e.g., jet, white-to-black, etc.)
-  color_scheme: 2
+# Allow points without texture (color) to remain in the point cloud
+# true  -> Keep all valid depth points, even without color
+# false -> Remove points without texture mapping
+pointcloud.enable: false
+pointcloud.ordered_pc: false
+pointcloud.allow_no_texture_points: false
 
 # Time (in seconds) to wait before attempting to reconnect after device loss
 reconnect_timeout: 6.0

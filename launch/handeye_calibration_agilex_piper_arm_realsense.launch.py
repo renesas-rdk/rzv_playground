@@ -40,9 +40,7 @@ def launch_setup(context, *args, **kwargs):
 
     # Get package directories
     agilex_piper_pkg_share = get_package_share_directory('agilex_piper_arm_bringup')
-    piper_arm_ruiyan_hand_bringup_pkg_share = get_package_share_directory('piper_arm_ruiyan_hand_bringup')
     realsense_camera_pkg_share = get_package_share_directory('realsense2_camera')
-    realsense_description_pkg_share = get_package_share_directory('realsense2_description')
     charuco_detector_pkg_share = get_package_share_directory('charuco_detector')
     pkg_share = get_package_share_directory('rzv_playground')
 
@@ -54,23 +52,6 @@ def launch_setup(context, *args, **kwargs):
         'realsense_handeye_config.yaml'
     )
 
-    # Initialize parameters dictionary for camera description
-    camera_description_params = {}
-    if camera_mode_value:
-        camera_pose_calibration_file = os.path.join(
-            piper_arm_ruiyan_hand_bringup_pkg_share,
-            'config',
-            'handeyecalibration',
-            f'{camera_mode_value}.yaml'
-        )
-        if os.path.isfile(camera_pose_calibration_file):
-            with open(camera_pose_calibration_file, 'r') as f:
-                calib_params = yaml.safe_load(f)
-                camera_description_params.update({
-                    'camera_xyz': list_to_str(calib_params.get('position', [])),
-                    'camera_rpy': list_to_str(calib_params.get('rpy', [])),
-                    'connect_link': calib_params.get('connect_link', '')
-                })
 
     # =========================================================================
     # 1. Agilex Piper Arm Native Cartesian Control Launch
@@ -85,13 +66,9 @@ def launch_setup(context, *args, **kwargs):
     # - foxglove bridge for web visualization
 
     # Robot description - choose based on gripper/probe configuration
-    if include_gripper_value.lower() == 'true':
+    if include_probe_tool_value.lower() == 'true':
         robot_description_xacro = os.path.join(
-            piper_arm_ruiyan_hand_bringup_pkg_share, 'urdf', 'agilex_piper_arm_wi_gripper_camera.urdf.xacro'
-        )
-    elif include_probe_tool_value.lower() == 'true':
-        robot_description_xacro = os.path.join(
-            piper_arm_ruiyan_hand_bringup_pkg_share, 'urdf', 'agilex_piper_arm_wi_probe_camera.urdf.xacro'
+            agilex_piper_pkg_share, 'urdf', 'agilex_piper_arm_wi_probe.urdf.xacro'
         )
     else:
         robot_description_xacro = os.path.join(
@@ -106,7 +83,6 @@ def launch_setup(context, *args, **kwargs):
             'use_mock_hardware': 'false',
             'motion_mode': '0',  # Cartesian mode for native hardware control
             'speed': speed_value,
-            **camera_description_params
         }
     ).toxml()
     robot_description = {'robot_description': robot_description_raw}
@@ -274,7 +250,7 @@ def launch_setup(context, *args, **kwargs):
         }.items()
     )
 
-    realsense_xacro_path = os.path.join(piper_arm_ruiyan_hand_bringup_pkg_share, 'urdf/custom_d435_camera.urdf.xacro')
+    realsense_xacro_path = os.path.join(pkg_share, 'urdf/custom_d435_camera.urdf.xacro')
     # Process xacro to URDF string using .toxml()
     realsense_urdf = xacro.process_file(
         realsense_xacro_path,

@@ -11,6 +11,7 @@ find_package(ament_cmake REQUIRED)
 # Install launch files
 install(DIRECTORY
   launch
+  urdf
   config
   DESTINATION share/${PROJECT_NAME}/
 )
