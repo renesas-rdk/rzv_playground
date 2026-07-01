@@ -36,17 +36,18 @@ Parameters:
     Enable mock hardware simulation for testing without physical robot.
     Set to 'true' for safe testing and development.
 
-  include_gripper (bool, default='true'):
-    Include gripper controller and action adapter in the system.
-    When enabled, provides both action (/gripper_cmd) and topic (/gripper_command) interfaces.
+  end_effector (string, default='gripper'):
+    Tool mounted on the arm flange: 'gripper', 'probe', or 'none'. Single selection, so
+    gripper and probe are mutually exclusive. 'gripper' provides both action (/gripper_cmd)
+    and topic (/gripper_command) interfaces.
 
 Usage:
   # For physical robot with CAN interface:
   ros2 launch rzv_playground teleop_twist_agilex_piper_arm_joint.launch.py
   ros2 launch rzv_playground teleop_twist_agilex_piper_arm_joint.launch.py can_interface:=can1
 
-  # For arm-only configuration (without gripper):
-  ros2 launch rzv_playground teleop_twist_agilex_piper_arm_joint.launch.py include_gripper:=false
+  # For arm-only configuration (no tool):
+  ros2 launch rzv_playground teleop_twist_agilex_piper_arm_joint.launch.py end_effector:=none
 
   # For SIMULATION/TESTING without physical robot (RECOMMENDED for testing):
   ros2 launch rzv_playground teleop_twist_agilex_piper_arm_joint.launch.py use_mock_hardware:=true
@@ -105,7 +106,7 @@ Twist to Joint Mapping (based on teleop_twist_controller implementation):
   - Joint 5 (joint5): angular.x * joint_vel_scale
   - Joint 6 (joint6): angular.y * joint_vel_scale
 
-Test gripper commands (when include_gripper=true):
+Test gripper commands (when end_effector=gripper):
   # Use standard gripper action interface (position = total opening width):
   ros2 action send_goal /gripper_cmd \
     control_msgs/action/ParallelGripperCommand "{command: {position: [0.02], effort: [10.0]}}"
@@ -155,16 +156,18 @@ def generate_launch_description() -> LaunchDescription:
         description='Use mock hardware for testing (true/false)'
     )
 
-    include_gripper_arg = DeclareLaunchArgument(
-        'include_gripper',
-        default_value='true',
-        description='Include gripper controller and interfaces (true/false)'
+    end_effector_arg = DeclareLaunchArgument(
+        'end_effector',
+        default_value='gripper',
+        choices=['none', 'gripper', 'probe'],
+        description="Tool mounted on the flange: 'gripper', 'probe', or 'none' "
+                    "(gripper and probe are mutually exclusive)"
     )
 
     # Get launch configurations
     can_interface = LaunchConfiguration('can_interface')
     use_mock_hardware = LaunchConfiguration('use_mock_hardware')
-    include_gripper = LaunchConfiguration('include_gripper')
+    end_effector = LaunchConfiguration('end_effector')
 
     # Get package directories
     agilex_piper_pkg_share = get_package_share_directory('agilex_piper_arm_bringup')
@@ -184,7 +187,7 @@ def generate_launch_description() -> LaunchDescription:
         launch_arguments={
             'can_interface': can_interface,
             'use_mock_hardware': use_mock_hardware,
-            'include_gripper': include_gripper,
+            'end_effector': end_effector,
         }.items()
     )
 
@@ -216,7 +219,7 @@ def generate_launch_description() -> LaunchDescription:
         # Launch arguments
         can_interface_arg,
         use_mock_hardware_arg,
-        include_gripper_arg,
+        end_effector_arg,
 
         # Launch components
         agilex_piper_control_launch,  # Complete Agilex Piper Arm control stack
