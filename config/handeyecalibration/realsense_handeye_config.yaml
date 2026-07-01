@@ -16,7 +16,7 @@ enable_infra2: false
 
 # Format: YUYV to save bandwidth
 # Resolution: 1920x1080 @ 6fps to reduce bandwidth
-rgb_camera.color_profile: 1920x1080x6
+rgb_camera.color_profile: 1920x1080x15
 rgb_camera.color_format: YUYV
 rgb_camera.enable_auto_exposure: false
 
