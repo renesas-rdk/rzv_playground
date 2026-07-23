@@ -58,9 +58,8 @@ Parameters:
     Which hand to control: 'left' or 'right'.
     Affects hand landmark interpretation and mirroring.
 
-  gripper_mapping (string, default='gripper_joint_mapping_3finger.yaml'):
+  gripper_mapping (string, default='rh56_gripper_joint_mapping.yaml'):
     Gripper mapping configuration file for joint control.
-    Options: 'gripper_joint_mapping_3finger.yaml', 'gripper_joint_mapping_2finger.yaml'.
 
 Usage:
   # For physical robot with default interfaces:
@@ -72,8 +71,8 @@ Usage:
   # For right hand control:
   ros2 launch rzv_playground hand_palm_pose_teleop_inspire_hand.launch.py hand_side:=right
 
-  # For 2-finger gripper configuration:
-  ros2 launch rzv_playground hand_palm_pose_teleop_inspire_hand.launch.py gripper_mapping:=gripper_joint_mapping_2finger.yaml
+  # For a 2-finger pinch grasp (switch profile at runtime, no relaunch):
+  ros2 topic pub -1 /set_grasp_profile std_msgs/msg/String "{data: 'pinch'}"
 
   # For SIMULATION/TESTING without physical robot (RECOMMENDED for testing):
   ros2 launch rzv_playground hand_palm_pose_teleop_inspire_hand.launch.py use_mock_hardware:=true
@@ -165,8 +164,10 @@ def generate_launch_description() -> LaunchDescription:
 
     declare_gripper_mapping = DeclareLaunchArgument(
         'gripper_mapping',
-        default_value='gripper_joint_mapping_3finger.yaml',
-        description='Gripper mapping configuration: gripper_joint_mapping_3finger.yaml or gripper_joint_mapping_2finger.yaml'
+        default_value='rh56_gripper_joint_mapping.yaml',
+        description='Multi-profile gripper mapping configuration. '
+                    'Select the active grasp profile (full_hand, three_fingers, pinch) at runtime by '
+                    'publishing its name on the set_grasp_profile topic.'
     )
 
     # Camera (v4l2)
