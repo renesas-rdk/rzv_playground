@@ -22,6 +22,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
+    GroupAction,
     IncludeLaunchDescription,
     OpaqueFunction,
 )
@@ -283,13 +284,22 @@ def launch_setup(context, *args, **kwargs):
     # - Provide camera streams and depth data
     # - Publish TF and joint_state for the RealSense sensor
     # - Load default hand-eye calibration configuration
-    realsense_camera_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(realsense_camera_pkg_share, "launch", "rs_launch.py")
-        ),
-        launch_arguments={
-            "config_file": realsense_config,
-        }.items(),
+    # Scoped so this launch file's own arguments (camera_mode, stream_*, speed, ...) are
+    # not forwarded into rs_launch.py, which warns about every launch configuration it
+    # does not recognise.
+    realsense_camera_launch = GroupAction(
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    os.path.join(realsense_camera_pkg_share, "launch", "rs_launch.py")
+                ),
+                launch_arguments={
+                    "config_file": realsense_config,
+                }.items(),
+            )
+        ],
+        scoped=True,
+        forwarding=False,
     )
 
     realsense_xacro_path = os.path.join(pkg_share, "urdf/custom_d435_camera.urdf.xacro")
